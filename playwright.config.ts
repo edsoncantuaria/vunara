@@ -1,0 +1,13 @@
+import { defineConfig } from '@playwright/test';
+
+export default defineConfig({
+  testDir: 'e2e',
+  timeout: 60_000,
+  use: { baseURL: process.env.BASE_URL ?? 'http://127.0.0.1:8791' },
+  webServer: process.env.BASE_URL ? undefined : {
+    command: 'bash scripts/serve-demo.sh',
+    url: 'http://127.0.0.1:8791/up',
+    reuseExistingServer: true,
+    timeout: 120_000,
+  },
+});
