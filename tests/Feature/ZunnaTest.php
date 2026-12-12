@@ -135,13 +135,7 @@ class ZunnaTest extends TestCase
     public function test_pix_charge_and_signed_webhook_settles(): void
     {
         [$tutor] = $this->tutorPet();
-        config(['app.key' => config('app.key')]);
-        putenv('PAYMENT_PROVIDER=pix');
-        putenv('PIX_KEY=clinica@teste.com');
-        putenv('PIX_WEBHOOK_SECRET=segredo-teste');
-        $_ENV['PAYMENT_PROVIDER'] = 'pix';
-        $_ENV['PIX_KEY'] = 'clinica@teste.com';
-        $_ENV['PIX_WEBHOOK_SECRET'] = 'segredo-teste';
+        config(['zunna.payment_provider' => 'pix', 'zunna.pix.key' => 'clinica@teste.com', 'zunna.pix.webhook_secret' => 'segredo-teste']);
         $invoice = Invoice::create(['clinic_id' => $this->clinic->id, 'tutor_id' => $tutor->id, 'description' => 'Banho', 'amount_cents' => 12000]);
         $this->actingAs($this->owner)->post("/invoices/{$invoice->id}/charge", ['amount_cents' => 6000, 'installments' => 2])
             ->assertSessionHasNoErrors();

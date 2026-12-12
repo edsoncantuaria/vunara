@@ -12,7 +12,7 @@ class WebhookController extends Controller
 {
     public function pix(Request $request)
     {
-        $secret = env('PIX_WEBHOOK_SECRET');
+        $secret = config('zunna.pix.webhook_secret');
         if (! $secret || ! hash_equals(hash_hmac('sha256', $request->getContent(), $secret), (string) $request->header('X-Zunna-Signature'))) {
             return response()->json(['error' => 'assinatura inválida'], 401);
         }
@@ -27,7 +27,7 @@ class WebhookController extends Controller
 
     public function stripe(Request $request)
     {
-        $secret = env('STRIPE_WEBHOOK_SECRET');
+        $secret = config('zunna.stripe.webhook_secret');
         $header = (string) $request->header('Stripe-Signature');
         $parts = collect(explode(',', $header))->mapWithKeys(function ($p) {
             [$k, $v] = array_pad(explode('=', $p, 2), 2, '');
@@ -51,7 +51,7 @@ class WebhookController extends Controller
 
     public function mercadopago(Request $request)
     {
-        $secret = env('MERCADOPAGO_WEBHOOK_SECRET');
+        $secret = config('zunna.mercadopago.webhook_secret');
         $dataId = (string) $request->input('data.id');
         $manifest = 'id:'.$dataId.';request-id:'.$request->header('x-request-id').';ts:'.explode(',', (string) $request->header('x-signature'))[0].';';
         // x-signature arrives as "ts=...,v1=..."; rebuild the signed manifest.
@@ -64,7 +64,7 @@ class WebhookController extends Controller
         if (! $secret || ! hash_equals(hash_hmac('sha256', $manifest, $secret), (string) ($sig['v1'] ?? ''))) {
             return response()->json(['error' => 'assinatura inválida'], 401);
         }
-        $token = env('MERCADOPAGO_ACCESS_TOKEN');
+        $token = config('zunna.mercadopago.access_token');
         if ($token && $dataId) {
             $payment = Http::withToken($token)->get('https://api.mercadopago.com/v1/payments/'.$dataId)->json();
             if (($payment['status'] ?? null) === 'approved') {

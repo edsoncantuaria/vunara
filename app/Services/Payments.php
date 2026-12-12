@@ -17,7 +17,7 @@ class Payments
 {
     public static function provider(): string
     {
-        return env('PAYMENT_PROVIDER', 'pix');
+        return config('zunna.payment_provider', 'pix');
     }
 
     /** Start a charge for $amountCents (full or partial) on the invoice. */
@@ -29,7 +29,7 @@ class Payments
         $invoice->provider = $provider;
 
         if ($provider === 'pix') {
-            if (! env('PIX_KEY')) {
+            if (! config('zunna.pix.key')) {
                 throw new RuntimeException('PIX_KEY não configurada no servidor.');
             }
             $invoice->pix_payload = self::pixPayload($amountCents, 'ZUNNA'.$invoice->id);
@@ -39,7 +39,7 @@ class Payments
             return ['provider' => 'pix', 'pix_payload' => $invoice->pix_payload];
         }
         if ($provider === 'stripe') {
-            $key = env('STRIPE_SECRET_KEY');
+            $key = config('zunna.stripe.secret_key');
             if (! $key) {
                 throw new RuntimeException('STRIPE_SECRET_KEY não configurada no servidor.');
             }
@@ -63,7 +63,7 @@ class Payments
             return ['provider' => 'stripe', 'checkout_url' => $res->json('url')];
         }
         if ($provider === 'mercadopago') {
-            $token = env('MERCADOPAGO_ACCESS_TOKEN');
+            $token = config('zunna.mercadopago.access_token');
             if (! $token) {
                 throw new RuntimeException('MERCADOPAGO_ACCESS_TOKEN não configurado no servidor.');
             }
@@ -106,13 +106,13 @@ class Payments
     public static function pixPayload(int $amountCents, string $txid): string
     {
         $field = fn (string $id, string $value) => $id.str_pad((string) strlen($value), 2, '0', STR_PAD_LEFT).$value;
-        $merchant = $field('00', 'br.gov.bcb.pix').$field('01', env('PIX_KEY'));
+        $merchant = $field('00', 'br.gov.bcb.pix').$field('01', (string) config('zunna.pix.key'));
         $payload = $field('00', '01').$field('26', $merchant)
             .$field('52', '0000').$field('53', '986')
             .$field('54', number_format($amountCents / 100, 2, '.', ''))
             .$field('58', 'BR')
-            .$field('59', substr(env('PIX_RECEIVER_NAME', 'ZUNNA'), 0, 25))
-            .$field('60', substr(env('PIX_RECEIVER_CITY', 'SAO PAULO'), 0, 15))
+            .$field('59', substr((string) config('zunna.pix.receiver_name', 'ZUNNA'), 0, 25))
+            .$field('60', substr((string) config('zunna.pix.receiver_city', 'SAO PAULO'), 0, 15))
             .$field('62', $field('05', substr($txid, 0, 25)))
             .'6304';
         $crc = 0xFFFF;
