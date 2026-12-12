@@ -1,0 +1,31 @@
+{
+  "nome": "Zunna",
+  "slug": "zunna",
+  "descricao": "Gestão de clínica veterinária e pet shop: agenda, prontuário, vacinas, internação, banho e tosa, pet shop e cobrança.",
+  "paleta": [
+    "#6E0F14 campo-vermelho-tijolo",
+    "#3D060A campo-profundo",
+    "#8C1D18 acao-tijolo",
+    "#ECE9E6 app-fundo",
+    "#FFFFFF superficie",
+    "#241417 tinta",
+    "#5C4A4D tinta-secundaria",
+    "#2F5D3A ok-verde-musgo",
+    "#7A4A08 aviso-ocre-escuro",
+    "#8C1D18 erro-tijolo"
+  ],
+  "fontes": [
+    "Nunito Sans"
+  ],
+  "forma": "prontuário com aba lateral vertical e pegada contida como selo, raio 6-8 sem pílula",
+  "navegacao": "abas de prontuário na lateral esquerda que viram barra inferior no celular, tela principal é a agenda da semana com vacinas vencendo",
+  "anti_padrao": [
+    "hero em 2 colunas",
+    "grade de cards iguais",
+    "sidebar padrão",
+    "pastel dominante",
+    "trio clonado"
+  ],
+  "campo": "vermelho-tijolo profundo matiz 0 na landing e nas abas, app neutro denso com tijolo contido em ação, foco e selo",
+  "layout": "Forma: prontuário com aba lateral e pegada como selo, raio 6-8; Navegação: abas de prontuário à esquerda que viram barra inferior no celular, tela principal agenda/prontuário; Anti-padrão: hero em 2 colunas, grade de cards iguais, sidebar padrão, pastel dominante, trio clonado; Campo: vermelho-tijolo profundo matiz 0 na landing e app neutro denso com tijolo contido; clínica veterinária e pet shop em Laravel 12 + Inertia + React, foto de pet/tutor/produto/clínica no cadastro; animação-assinatura: folha do prontuário assenta com transform/opacity ao abrir modal, reduced-motion troca direto"
+}
