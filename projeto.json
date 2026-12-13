@@ -26,6 +26,6 @@
     "pastel dominante",
     "trio clonado"
   ],
-  "campo": "vermelho-tijolo profundo matiz 0 na landing e nas abas, app neutro denso com tijolo contido em ação, foco e selo",
-  "layout": "Forma: prontuário com aba lateral e pegada como selo, raio 6-8; Navegação: abas de prontuário à esquerda que viram barra inferior no celular, tela principal agenda/prontuário; Anti-padrão: hero em 2 colunas, grade de cards iguais, sidebar padrão, pastel dominante, trio clonado; Campo: vermelho-tijolo profundo matiz 0 na landing e app neutro denso com tijolo contido; clínica veterinária e pet shop em Laravel 12 + Inertia + React, foto de pet/tutor/produto/clínica no cadastro; animação-assinatura: folha do prontuário assenta com transform/opacity ao abrir modal, reduced-motion troca direto"
+  "campo": "vermelho-tijolo profundo matiz 0 (#6E0F14 / #3D060A) dominante na landing e nas abas laterais do app, folha clara do prontuário deslocada e app neutro denso (#ECE9E6) com tijolo contido em ação (#8C1D18), foco e selo",
+  "layout": "Conceito: prontuário aberto sobre a mesa tijolo da clínica, com abas laterais verticais reais (Agenda, Prontuário, Vacinas, Banho e tosa, Pet shop) que trocam a folha e viram abas superiores no celular 390; prova interativa com dados fictícios rotulados (Thor, Mel, Bento, Frida) e carimbo de vacina com pegada como selo; linhas de prontuário com rótulo lateral abaixo sem grade de cards; app logado com capa lateral tijolo e aba ativa saindo para a folha neutra densa; fonte Nunito Sans Variable self-hosted; animação-assinatura: folha assenta (translateY+opacity) ao trocar aba e carimbo de vacina assenta com escala/rotação suave, desligadas em prefers-reduced-motion"
 }

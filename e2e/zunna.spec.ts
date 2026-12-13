@@ -8,6 +8,15 @@ test('landing, login, agenda do dia, menu de ações, filtro, prontuário e cobr
   await page.goto('/');
   await expect(page.getByRole('heading', { name: /Foco nos pets/ })).toBeVisible();
   await expect(page.getByText('Agenda de hoje')).toBeVisible();
+  await expect(page.getByText(/Vacina · vence em 3 dias/i)).toBeVisible();
+
+  // Interactive vertical folder tabs on the landing record sheet
+  await page.getByRole('tab', { name: /Prontuários/ }).click();
+  await expect(page.getByRole('heading', { name: /Thor · Golden Retriever/ })).toBeVisible();
+  await page.getByRole('tab', { name: /Vacinas/ }).click();
+  await expect(page.getByRole('heading', { name: 'Vacinas vencendo' })).toBeVisible();
+  await page.getByRole('tab', { name: /Agenda/ }).click();
+  await expect(page.getByText('Agenda de hoje')).toBeVisible();
 
   await page.getByRole('link', { name: 'Entrar' }).first().click();
   await page.getByLabel('E-mail').fill('demo@zunna.test');
@@ -103,4 +112,17 @@ test('cadastro de clínica nova abre a agenda do dia vazia com CTA', async ({ pa
   await expect(page.getByText('Vet Paula').first()).toBeVisible();
   await expect(page.getByText('Nenhum agendamento para este dia.')).toBeVisible();
   await expect(page.locator('.empty').getByRole('button', { name: 'Novo agendamento' })).toBeVisible();
+});
+
+test('landing no celular 390 sem overflow horizontal e com abas funcionais', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await expect(page.getByRole('heading', { name: /Foco nos pets/ })).toBeVisible();
+  await expect(page.getByText('Agenda de hoje')).toBeVisible();
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+  expect(overflow).toBe(false);
+  await page.getByRole('tab', { name: /Vacinas/ }).click();
+  await expect(page.getByRole('heading', { name: 'Vacinas vencendo' })).toBeVisible();
+  const overflowAfterTab = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+  expect(overflowAfterTab).toBe(false);
 });

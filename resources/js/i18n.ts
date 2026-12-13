@@ -79,6 +79,39 @@ const dict = {
   reminderQueued: ['Na fila', 'Queued', 'En cola'],
   noDayAppointments: ['Nenhum agendamento para este dia.', 'No appointments for this day.', 'Sin citas para este día.'],
   noResults: ['Nenhum resultado encontrado.', 'No matching results.', 'Sin resultados encontrados.'],
+  vaccines: ['Vacinas', 'Vaccines', 'Vacunas'],
+  landHowItWorks: ['Como funciona', 'How it works', 'Cómo funciona'],
+  landOpenClinic: ['Abrir clínica', 'Open clinic', 'Abrir clínica'],
+  landSignIn: ['Entrar', 'Sign in', 'Entrar'],
+  landCreateClinic: ['Criar clínica', 'Create clinic', 'Crear clínica'],
+  landKicker: ['Prontuário veterinário + pet shop', 'Veterinary record + pet shop', 'Historia veterinaria + tienda'],
+  landHeadline: ['Foco nos pets. A Zunna cuida do resto.', 'Focus on the pets. Zunna handles the rest.', 'Foco en las mascotas. Zunna cuida el resto.'],
+  landLead: [
+    'Agenda, prontuário com receita imprimível, vacinas com lembrete por e-mail, banho e tosa, pet shop e cobrança num prontuário só.',
+    'Schedule, medical records with printable prescriptions, email vaccine reminders, bath & grooming, pet shop and billing in one record.',
+    'Agenda, historia clínica con receta imprimible, vacunas con recordatorio por correo, baño y peluquería, tienda y cobros en un solo expediente.',
+  ],
+  landRecordLabel: ['Prontuário aberto', 'Open record', 'Expediente abierto'],
+  landDemoBadge: ['Exemplo · dados fictícios', 'Sample · fictional data', 'Ejemplo · datos ficticios'],
+  landDemoMeta: [
+    'Prévia com dados fictícios da Clínica Horizonte Vet.',
+    'Preview with fictional data from Clínica Horizonte Vet.',
+    'Vista previa con datos ficticios de Clínica Horizonte Vet.',
+  ],
+  landTodayHeading: ['Agenda de hoje', "Today's schedule", 'Agenda de hoy'],
+  landVaccineStamp: ['Vacina · vence em 3 dias', 'Vaccine · due in 3 days', 'Vacuna · vence en 3 días'],
+  landVaccineReminderLine: [
+    'Lembrete ao tutor na fila de e-mail da clínica',
+    'Email reminder queued for the pet parent',
+    'Recordatorio al tutor en la cola de correo',
+  ],
+  landVaccineUpToDate: ['Em dia', 'Up to date', 'Al día'],
+  landLedgerHeading: ['A clínica inteira num prontuário só', 'The entire clinic in one record', 'Toda la clínica en un solo expediente'],
+  landFooter: [
+    'Zunna — gestão para clínica veterinária e pet shop. Interface em português, inglês e espanhol.',
+    'Zunna — veterinary clinic and pet shop management. Interface in Portuguese, English and Spanish.',
+    'Zunna — gestión para clínica veterinaria y tienda de mascotas. Interfaz en portugués, inglés y español.',
+  ],
 } as const;
 
 export type Key = keyof typeof dict;
