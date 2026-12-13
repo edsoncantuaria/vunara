@@ -151,3 +151,140 @@ export const Avatar = ({ photo, name, size = 40 }: { photo: string | null; name:
   photo
     ? <img className="avatar" src={photo} alt={name} width={size} height={size} />
     : <span className="avatar avatar-empty" style={{ width: size, height: size }} aria-label={name}><Paw size={size * 0.55} /></span>;
+
+export interface MenuItem {
+  label: string;
+  onClick?: () => void;
+  href?: string;
+  danger?: boolean;
+}
+
+export function ActionMenu({ label, items }: { label: string; items: MenuItem[] }) {
+  const [open, setOpen] = useState(false);
+  const wrap = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: MouseEvent) => {
+      if (wrap.current && !wrap.current.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    document.addEventListener('mousedown', onDown);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onDown);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [open]);
+
+  if (items.length === 0) return null;
+
+  return (
+    <div className="menu-wrap" ref={wrap}>
+      <button
+        type="button"
+        className="icon-btn menu-trigger"
+        aria-label={label}
+        aria-haspopup="menu"
+        aria-expanded={open}
+        onClick={(e) => { e.stopPropagation(); setOpen((v) => !v); }}
+      >
+        …
+      </button>
+      {open && (
+        <div className="menu-pop" role="menu" aria-label={label}>
+          {items.map((item) =>
+            item.href ? (
+              <a
+                key={item.label}
+                role="menuitem"
+                className={`menu-item${item.danger ? ' danger' : ''}`}
+                href={item.href}
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => setOpen(false)}
+              >
+                {item.label}
+              </a>
+            ) : (
+              <button
+                type="button"
+                key={item.label}
+                role="menuitem"
+                className={`menu-item${item.danger ? ' danger' : ''}`}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setOpen(false);
+                  item.onClick?.();
+                }}
+              >
+                {item.label}
+              </button>
+            ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+export function FilterSelect({ label, value, onChange, options }: {
+  label: string;
+  value: string;
+  onChange: (v: string) => void;
+  options: { value: string; label: string }[];
+}) {
+  const [open, setOpen] = useState(false);
+  const wrap = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: MouseEvent) => {
+      if (wrap.current && !wrap.current.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    document.addEventListener('mousedown', onDown);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onDown);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [open]);
+
+  const current = options.find((o) => o.value === value);
+
+  return (
+    <div className="filter-select" ref={wrap}>
+      <button
+        type="button"
+        className="filter-select-btn"
+        aria-label={label}
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        onClick={() => setOpen((v) => !v)}
+      >
+        <span>{current?.label ?? label}</span>
+        <span aria-hidden="true">▾</span>
+      </button>
+      {open && (
+        <div className="select-list filter-select-list" role="listbox" aria-label={label}>
+          {options.map((o) => (
+            <button
+              type="button"
+              key={o.value}
+              role="option"
+              aria-selected={o.value === value}
+              className={o.value === value ? 'sel-on' : ''}
+              onClick={() => { onChange(o.value); setOpen(false); }}
+            >
+              {o.label}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}

@@ -6,8 +6,8 @@ lembro o tutor da vacina por e-mail, controlo as baias da internação, agendo b
 pet shop com baixa de estoque e cobro a fatura inteira ou uma parte (1–12x) via Pix, Stripe ou
 Mercado Pago — com recibo para o tutor.
 
-![Landing da Zunna em campo vermelho-tijolo com a folha da agenda de hoje](docs/assets/landing-1440.png)
-![Agenda da semana com horários e vacinas vencendo](docs/assets/agenda-1440.png)
+![Landing da Zunna em campo neutro com a folha da agenda de hoje](docs/assets/landing-1440.png)
+![Agenda do dia com foto do pet nos compromissos e vacinas vencendo](docs/assets/agenda-1440.png)
 ![Prontuário do pet com alergias, vacinas, evoluções e receita](docs/assets/prontuario-1440.png)
 ![Pet shop com foto de produto, estoque e PDV](docs/assets/petshop-1440.png)
 
