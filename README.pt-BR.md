@@ -6,7 +6,7 @@ anexados, lembrete de vacina ao tutor por e-mail, baias da internação controla
 tosa agendados, pet shop com baixa de estoque e fatura inteira ou parcial (1–12x) via Pix,
 Stripe ou Mercado Pago — com recibo para o tutor.
 
-![Landing da Zunna em campo neutro com a folha da agenda de hoje](docs/assets/landing-1440.png)
+![Landing da Zunna como prontuário aberto sobre campo tijolo profundo com abas laterais verticais, agenda de hoje e carimbo de vacina](docs/assets/landing-1440.png)
 ![Agenda do dia com foto do pet nos compromissos e vacinas vencendo](docs/assets/agenda-1440.png)
 ![Prontuário do pet com alergias, vacinas, evoluções e receita](docs/assets/prontuario-1440.png)
 ![Pet shop com foto de produto, estoque e PDV](docs/assets/petshop-1440.png)
@@ -19,7 +19,7 @@ English: [README.md](README.md) · Español: [README.es.md](README.es.md)
   lembrete de vacina, scheduler diário, Pint e PHPUnit com SQLite em memória
 - **Inertia + React + TypeScript**, componentes próprios (modal, aviso, seletor, calendário e foto —
   zero UI nativa)
-- **SQLite** no dev e nos testes; Inter self-hosted; interface em pt-BR, inglês e espanhol
+- **SQLite** no dev e nos testes; Nunito Sans self-hosted; interface em pt-BR, inglês e espanhol
 
 ## Rodar
 
