@@ -6,7 +6,7 @@ test('landing, login, agenda do dia, menu de ações, filtro, prontuário e cobr
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
 
   await page.goto('/');
-  await expect(page.getByRole('heading', { name: /Eu cuido dos pets/ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Foco nos pets/ })).toBeVisible();
   await expect(page.getByText('Agenda de hoje')).toBeVisible();
 
   await page.getByRole('link', { name: 'Entrar' }).first().click();
@@ -23,7 +23,19 @@ test('landing, login, agenda do dia, menu de ações, filtro, prontuário e cobr
   // Agenda opens on Today with pet photo in each appointment row
   await expect(page.getByRole('tab', { name: /^Hoje/ })).toHaveAttribute('aria-selected', 'true');
   await expect(page.locator('.agenda-row img[alt="Thor"]').first()).toBeVisible();
-  await expect(page.getByText('Vacinas vencendo')).toBeVisible();
+
+  // Vaccines due is collapsed behind a clickable badge in the Agenda header
+  const vaccinesBadge = page.getByRole('button', { name: /Vacinas vencendo · 2/ });
+  await expect(vaccinesBadge).toBeVisible();
+  await expect(vaccinesBadge).toHaveAttribute('aria-expanded', 'false');
+  await expect(page.getByText('Antirrábica')).toHaveCount(0);
+  await vaccinesBadge.click();
+  await expect(vaccinesBadge).toHaveAttribute('aria-expanded', 'true');
+  const vaccinesPanel = page.getByRole('region', { name: 'Vacinas vencendo' });
+  await expect(vaccinesPanel.getByText('Antirrábica')).toBeVisible();
+  await expect(vaccinesPanel.getByText('Na fila').first()).toBeVisible();
+  await vaccinesPanel.getByRole('button', { name: 'Fechar' }).click();
+  await expect(vaccinesBadge).toHaveAttribute('aria-expanded', 'false');
 
   // Filter search on Agenda
   const initialCount = await page.locator('.agenda-row').count();
@@ -42,16 +54,26 @@ test('landing, login, agenda do dia, menu de ações, filtro, prontuário e cobr
 
   // Row action menu "…" on Agenda navigates to Prontuário
   await page.getByRole('button', { name: 'Ações — Thor' }).first().click();
-  await expect(page.getByRole('menuitem', { name: 'Atendi' })).toBeVisible();
+  await expect(page.getByRole('menuitem', { name: 'Marcar atendido' })).toBeVisible();
   await page.getByRole('menuitem', { name: 'Abrir prontuário' }).click();
 
   await expect(page.getByText('Otite externa bilateral')).toBeVisible();
   await expect(page.getByText(/Alergias: Frango/)).toBeVisible();
   await expect(page.getByRole('link', { name: 'Imprimir receita' })).toBeVisible();
 
+  // Empty exams: single discreet row with CTA instead of empty panel
+  await expect(page.getByText('Exames anexados (0)')).toBeVisible();
+  await page.getByRole('button', { name: 'Anexar exame' }).click();
+  await expect(page.getByRole('dialog', { name: /Anexar exame — Thor/ })).toBeVisible();
+  await page.getByRole('button', { name: 'Cancelar' }).click();
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+
   await page.getByRole('button', { name: /Pet shop/ }).first().click();
   await expect(page.getByText('Ração premium cães 10,1 kg')).toBeVisible();
+  await expect(page.locator('.cart-bar')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Fechar venda' })).toHaveCount(0);
   await page.getByRole('button', { name: /Adicionar Ração/ }).click();
+  await expect(page.locator('.cart-bar')).toBeVisible();
   await page.getByRole('button', { name: 'Fechar venda' }).click();
   await expect(page.getByText(/Venda fechada/)).toBeVisible();
 
@@ -71,11 +93,11 @@ test('landing, login, agenda do dia, menu de ações, filtro, prontuário e cobr
 
 test('cadastro de clínica nova abre a agenda do dia vazia com CTA', async ({ page }) => {
   await page.goto('/register');
-  await page.getByLabel('Nome').fill('Paula Veterinária');
+  await page.getByLabel('Nome', { exact: true }).fill('Paula Veterinária');
   await page.getByLabel('Nome da clínica').fill('Vet Paula');
   await page.getByLabel('E-mail').fill(`paula-${Date.now()}@teste.com`);
   await page.getByLabel('Senha', { exact: true }).fill('senha-forte-1');
-  await page.getByLabel('Confirmo a senha').fill('senha-forte-1');
+  await page.getByLabel('Confirmar senha').fill('senha-forte-1');
   await page.getByRole('button', { name: /Criar e abrir/ }).click();
   await expect(page.getByRole('heading', { name: 'Agenda' })).toBeVisible();
   await expect(page.getByText('Vet Paula').first()).toBeVisible();

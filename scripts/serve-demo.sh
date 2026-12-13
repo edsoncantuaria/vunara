@@ -12,4 +12,5 @@ rm -f database/demo.sqlite
 touch database/demo.sqlite
 php artisan migrate --force --seed >/dev/null
 php artisan storage:link >/dev/null 2>&1 || true
-exec php artisan serve --host=127.0.0.1 --port=8791
+PORT="${PORT:-8791}"
+exec php artisan serve --host=127.0.0.1 --port="$PORT"

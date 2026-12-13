@@ -2,11 +2,12 @@ import { chromium } from '@playwright/test';
 import { spawn } from 'node:child_process';
 import { mkdir } from 'node:fs/promises';
 
-const base = 'http://127.0.0.1:8791';
+const port = process.env.PORT ?? '8791';
+const base = `http://127.0.0.1:${port}`;
 await mkdir('capturas', { recursive: true });
 await mkdir('docs/assets', { recursive: true });
 
-const server = spawn('bash', ['scripts/serve-demo.sh'], { stdio: 'ignore' });
+const server = spawn('bash', ['scripts/serve-demo.sh'], { stdio: 'ignore', env: { ...process.env, PORT: port } });
 try {
   for (let i = 0; i < 60; i++) {
     try { if ((await fetch(`${base}/up`)).ok) break; } catch { /* sobe ainda */ }
