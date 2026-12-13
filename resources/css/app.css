@@ -180,6 +180,8 @@ a{color:var(--brick-action)} button{font:inherit;cursor:pointer}
   border-radius:var(--radius);background:var(--surface);color:var(--ink);font-size:12.5px;font-weight:500}
 .filter-chip:hover{background:var(--brick-soft)}
 .filter-chip.on{border-color:var(--brick-action);background:#EEF0F2;font-weight:600}
+.vaccines-badge{color:var(--warn)}
+.vaccines-badge.on{border-color:var(--warn);color:var(--warn)}
 
 /* Agenda: day-first bar & dense rows with pet photo */
 .day-nav{display:flex;align-items:center;gap:8px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
@@ -236,6 +238,7 @@ table.grid tr:last-child td{border-bottom:0}
 .record-entry .meta{color:var(--ink-2);font-size:12.5px;margin-bottom:6px}
 .record-entry p{margin:0 0 8px;white-space:pre-wrap}
 .rx{background:#F7F8FA;border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;white-space:pre-wrap;margin:8px 0}
+.exams-empty-row{display:flex;align-items:center;gap:8px;padding:4px 2px;font-size:13px}
 
 /* Pet shop */
 .product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}

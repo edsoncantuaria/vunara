@@ -38,6 +38,7 @@ export function Agenda({ locale, data, onlyType, openPetRecord, onNewAppointment
   const [view, setView] = useState<'day' | 'week'>('day');
   const [query, setQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
+  const [showVaccines, setShowVaccines] = useState(false);
 
   const baseList = data.appointments.filter((a) => !onlyType || a.type === onlyType);
   const q = query.trim().toLowerCase();
@@ -141,7 +142,58 @@ export function Agenda({ locale, data, onlyType, openPetRecord, onNewAppointment
             {t(locale, 'weekView')}
           </button>
         </div>
+        {!onlyType && data.vaccinesDue.length > 0 && (
+          <button
+            type="button"
+            className={`filter-chip vaccines-badge${showVaccines ? ' on' : ''}`}
+            aria-expanded={showVaccines}
+            onClick={() => setShowVaccines((v) => !v)}
+          >
+            <span className="num">{t(locale, 'vaccinesDue')} · {data.vaccinesDue.length}</span>
+          </button>
+        )}
       </div>
+
+      {!onlyType && showVaccines && data.vaccinesDue.length > 0 && (
+        <section className="panel" aria-label={t(locale, 'vaccinesDue')}>
+          <div className="day-header">
+            <h2>
+              {t(locale, 'vaccinesDue')}
+              <span className="hint num">{data.vaccinesDue.length}</span>
+            </h2>
+            <button type="button" className="link-btn muted" onClick={() => setShowVaccines(false)}>
+              {t(locale, 'close')}
+            </button>
+          </div>
+          <table className="grid">
+            <thead>
+              <tr><th>Pet</th><th>Tutor</th><th>Vacina</th><th>Vence</th><th>Lembrete</th></tr>
+            </thead>
+            <tbody>
+              {data.vaccinesDue.map((v) => {
+                const matchedPet = data.pets.find((p) => p.name === v.pet && p.tutor.name === v.tutor);
+                return (
+                  <tr key={v.id}>
+                    <td>
+                      {matchedPet ? (
+                        <button type="button" className="link-btn" onClick={() => openPetRecord(matchedPet.id)}>
+                          <strong>{v.pet}</strong>
+                        </button>
+                      ) : (
+                        <strong>{v.pet}</strong>
+                      )}
+                    </td>
+                    <td>{v.tutor}</td>
+                    <td>{v.name}</td>
+                    <td className="num">{new Date(`${v.next_due_at}T12:00`).toLocaleDateString(locale)}</td>
+                    <td className="hint">{v.reminded ? t(locale, 'reminderSent') : t(locale, 'reminderQueued')}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </section>
+      )}
 
       {hasFilters && (
         <div className="active-chips">
@@ -243,44 +295,6 @@ export function Agenda({ locale, data, onlyType, openPetRecord, onNewAppointment
             </section>
           ))
         )
-      )}
-
-      {!onlyType && data.vaccinesDue.length > 0 && (
-        <section className="panel">
-          <div className="day-header">
-            <h2>
-              {t(locale, 'vaccinesDue')}
-              <span className="chip warn num">{data.vaccinesDue.length}</span>
-            </h2>
-          </div>
-          <table className="grid">
-            <thead>
-              <tr><th>Pet</th><th>Tutor</th><th>Vacina</th><th>Vence</th><th>Lembrete</th></tr>
-            </thead>
-            <tbody>
-              {data.vaccinesDue.map((v) => {
-                const matchedPet = data.pets.find((p) => p.name === v.pet && p.tutor.name === v.tutor);
-                return (
-                  <tr key={v.id}>
-                    <td>
-                      {matchedPet ? (
-                        <button type="button" className="link-btn" onClick={() => openPetRecord(matchedPet.id)}>
-                          <strong>{v.pet}</strong>
-                        </button>
-                      ) : (
-                        <strong>{v.pet}</strong>
-                      )}
-                    </td>
-                    <td>{v.tutor}</td>
-                    <td>{v.name}</td>
-                    <td className="num">{new Date(`${v.next_due_at}T12:00`).toLocaleDateString(locale)}</td>
-                    <td>{v.reminded ? <span className="chip ok">✓ enviado</span> : <span className="chip warn">● na fila</span>}</td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </section>
       )}
     </>
   );
@@ -424,9 +438,22 @@ export function Prontuario({ locale, data, open, forms, initialPetId, onNewPet }
           ))}
         </section>
 
-        <section className="panel">
-          <h2>{t(locale, 'exams')}</h2>
-          {pet.exams.length === 0 ? <p className="hint">{t(locale, 'empty')}</p> : (
+        {pet.exams.length === 0 ? (
+          <div className="exams-empty-row">
+            <span className="hint">{t(locale, 'exams')} (0)</span>
+            <span className="agenda-sep" aria-hidden="true">—</span>
+            <button type="button" className="link-btn" onClick={() => open(forms.exam(pet))}>
+              {t(locale, 'attachExam')}
+            </button>
+          </div>
+        ) : (
+          <section className="panel">
+            <div className="day-header">
+              <h2>{t(locale, 'exams')}</h2>
+              <button type="button" className="link-btn" onClick={() => open(forms.exam(pet))}>
+                {t(locale, 'attachExam')}
+              </button>
+            </div>
             <ul>
               {pet.exams.map((e) => (
                 <li key={e.id}>
@@ -435,8 +462,8 @@ export function Prontuario({ locale, data, open, forms, initialPetId, onNewPet }
                 </li>
               ))}
             </ul>
-          )}
-        </section>
+          </section>
+        )}
       </div>
     </div>
   );
@@ -641,10 +668,12 @@ export function PetShop({ locale, data, onNewProduct }: SectionProps & { onNewPr
         </div>
       )}
 
-      <div className="cart-bar">
-        <span>{t(locale, 'total')}: <strong className="num">{money(total, locale)}</strong></span>
-        <button type="button" className="btn" disabled={total === 0} onClick={sell}>{t(locale, 'sell')}</button>
-      </div>
+      {total > 0 && (
+        <div className="cart-bar">
+          <span>{t(locale, 'total')}: <strong className="num">{money(total, locale)}</strong></span>
+          <button type="button" className="btn" onClick={sell}>{t(locale, 'sell')}</button>
+        </div>
+      )}
     </>
   );
 }

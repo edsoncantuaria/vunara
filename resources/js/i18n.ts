@@ -71,10 +71,12 @@ const dict = {
   lowStock: ['Estoque baixo', 'Low stock', 'Stock bajo'],
   clearFilters: ['Limpar filtros', 'Clear filters', 'Limpiar filtros'],
   actions: ['Ações', 'Actions', 'Acciones'],
-  markDone: ['Atendi', 'Mark done', 'Atendido'],
+  markDone: ['Marcar atendido', 'Mark done', 'Marcar atendido'],
   openRecord: ['Abrir prontuário', 'Open record', 'Abrir historia'],
   addVaccine: ['Registrar vacina', 'Log vaccine', 'Registrar vacuna'],
   addStaff: ['Adicionar pessoa', 'Add team member', 'Agregar persona'],
+  reminderSent: ['Enviado', 'Sent', 'Enviado'],
+  reminderQueued: ['Na fila', 'Queued', 'En cola'],
   noDayAppointments: ['Nenhum agendamento para este dia.', 'No appointments for this day.', 'Sin citas para este día.'],
   noResults: ['Nenhum resultado encontrado.', 'No matching results.', 'Sin resultados encontrados.'],
 } as const;
