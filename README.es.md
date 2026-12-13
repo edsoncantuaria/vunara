@@ -6,8 +6,8 @@ receta, adjunto exámenes, recuerdo la vacuna al tutor por correo, controlo las 
 agendo baño y peluquería, vendo con control de stock y cobro la factura entera o una parte (1–12
 cuotas) vía Pix, Stripe o Mercado Pago, con recibo para el tutor.
 
-![Landing de Zunna en campo rojo ladrillo con la hoja de la agenda de hoy](docs/assets/landing-1440.png)
-![Agenda semanal con horarios y vacunas por vencer](docs/assets/agenda-1440.png)
+![Landing de Zunna en campo neutro con la hoja de la agenda de hoy](docs/assets/landing-1440.png)
+![Agenda del día con foto de la mascota en las citas y vacunas por vencer](docs/assets/agenda-1440.png)
 ![Historia clínica con alergias, vacunas, evoluciones y receta](docs/assets/prontuario-1440.png)
 ![Tienda con fotos de producto, stock y punto de venta](docs/assets/petshop-1440.png)
 
