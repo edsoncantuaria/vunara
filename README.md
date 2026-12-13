@@ -15,7 +15,7 @@ Português: [README.pt-BR.md](README.pt-BR.md) · Español: [README.es.md](READM
 
 ## Stack
 
-- **Laravel 12 + PHP 8.3+**: Eloquent models/relations, policies (owner / veterinarian / front desk),
+- **Laravel 12 + PHP 8.4+**: Eloquent models/relations, policies (owner / veterinarian / front desk),
   database queue for vaccine-reminder email, scheduler for the daily reminder sweep, Pint, PHPUnit
   feature tests on in-memory SQLite
 - **Inertia + React + TypeScript** front end, own components only (modal, toast, select, calendar,

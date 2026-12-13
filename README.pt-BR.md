@@ -15,7 +15,7 @@ English: [README.md](README.md) · Español: [README.es.md](README.es.md)
 
 ## Stack
 
-- **Laravel 12 + PHP 8.3+**: Eloquent, policies (dono / veterinário / recepção), fila no banco para o
+- **Laravel 12 + PHP 8.4+**: Eloquent, policies (dono / veterinário / recepção), fila no banco para o
   lembrete de vacina, scheduler diário, Pint e PHPUnit com SQLite em memória
 - **Inertia + React + TypeScript**, componentes próprios (modal, aviso, seletor, calendário e foto —
   zero UI nativa)
