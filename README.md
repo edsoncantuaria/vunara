@@ -20,7 +20,7 @@ Português: [README.pt-BR.md](README.pt-BR.md) · Español: [README.es.md](READM
   feature tests on in-memory SQLite
 - **Inertia + React + TypeScript** front end, own components only (modal, toast, select, calendar,
   photo field — no native browser UI)
-- **SQLite** in development and tests; Nunito Sans variable font, self-hosted; interface in pt-BR,
+- **SQLite** in development and tests; IBM Plex Sans, self-hosted; interface in pt-BR,
   English and Spanish, written in first person
 
 ## Run

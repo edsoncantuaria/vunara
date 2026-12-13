@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><title>Recibo #{{ $invoice->id }}</title>
-<style>body{font-family:Georgia,serif;color:#241417;margin:40px;max-width:720px}h1{color:#6E0F14;font-size:22px;border-bottom:3px solid #6E0F14;padding-bottom:8px}table{width:100%;border-collapse:collapse;margin-top:20px}td,th{border-bottom:1px solid #ddd;padding:8px;text-align:left}.num{text-align:right;font-variant-numeric:tabular-nums}@media print{button{display:none}}</style></head>
+<style>body{font-family:Georgia,serif;color:#1B1B1A;margin:40px;max-width:720px}h1{color:#1B1B1A;font-size:22px;border-bottom:1px solid #1B1B1A;padding-bottom:8px}table{width:100%;border-collapse:collapse;margin-top:20px}td,th{border-bottom:1px solid #ddd;padding:8px;text-align:left}.num{text-align:right;font-variant-numeric:tabular-nums}@media print{button{display:none}}</style></head>
 <body>
 <h1>{{ $clinic->name }} — recibo #{{ $invoice->id }}</h1>
 <p>{{ $invoice->description }}<br>Tutor: {{ $invoice->tutor?->name ?? '—' }} · Emitido em {{ $invoice->created_at->format('d/m/Y') }}</p>
