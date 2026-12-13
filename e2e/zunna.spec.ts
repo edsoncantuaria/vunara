@@ -7,14 +7,14 @@ test('landing, login, agenda do dia, menu de ações, filtro, prontuário e cobr
 
   await page.goto('/');
   await expect(page.getByRole('heading', { name: /Eu cuido dos pets/ })).toBeVisible();
-  await expect(page.getByText('Minha agenda de hoje')).toBeVisible();
+  await expect(page.getByText('Agenda de hoje')).toBeVisible();
 
   await page.getByRole('link', { name: 'Entrar' }).first().click();
-  await page.getByLabel('Meu e-mail').fill('demo@zunna.test');
-  await page.getByLabel('Minha senha').fill('demo-zunna-2026');
+  await page.getByLabel('E-mail').fill('demo@zunna.test');
+  await page.getByLabel('Senha').fill('demo-zunna-2026');
   await page.getByRole('button', { name: 'Entrar' }).click();
 
-  await expect(page.getByRole('heading', { name: 'Minha agenda' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Agenda' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Novo agendamento' })).toBeVisible();
   await expect(page.getByRole('group', { name: 'Atendimento' })).toBeVisible();
   await expect(page.getByRole('group', { name: 'Loja' })).toBeVisible();
@@ -71,13 +71,13 @@ test('landing, login, agenda do dia, menu de ações, filtro, prontuário e cobr
 
 test('cadastro de clínica nova abre a agenda do dia vazia com CTA', async ({ page }) => {
   await page.goto('/register');
-  await page.getByLabel('Meu nome').fill('Paula Veterinária');
-  await page.getByLabel('Nome da minha clínica').fill('Vet Paula');
-  await page.getByLabel('Meu e-mail').fill(`paula-${Date.now()}@teste.com`);
-  await page.getByLabel('Minha senha', { exact: true }).fill('senha-forte-1');
+  await page.getByLabel('Nome').fill('Paula Veterinária');
+  await page.getByLabel('Nome da clínica').fill('Vet Paula');
+  await page.getByLabel('E-mail').fill(`paula-${Date.now()}@teste.com`);
+  await page.getByLabel('Senha', { exact: true }).fill('senha-forte-1');
   await page.getByLabel('Confirmo a senha').fill('senha-forte-1');
   await page.getByRole('button', { name: /Criar e abrir/ }).click();
-  await expect(page.getByRole('heading', { name: 'Minha agenda' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Agenda' })).toBeVisible();
   await expect(page.getByText('Vet Paula').first()).toBeVisible();
   await expect(page.getByText('Nenhum agendamento para este dia.')).toBeVisible();
   await expect(page.locator('.empty').getByRole('button', { name: 'Novo agendamento' })).toBeVisible();

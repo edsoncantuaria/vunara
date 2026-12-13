@@ -770,7 +770,7 @@ export function Relatorios({ locale, data }: SectionProps) {
   return (
     <div className="split">
       <section className="panel">
-        <h2>Meu resumo</h2>
+        <h2>Resumo</h2>
         <table className="grid">
           <tbody>
             <tr><td>{t(locale, 'paid')}</td><td className="num"><strong>{money(revenue, locale)}</strong></td></tr>
@@ -809,14 +809,14 @@ export function Clinica({ locale, data, open, forms }: SectionProps & {
         </div>
         {isOwner && (
           <button type="button" className="btn ghost" style={{ marginTop: 14 }} onClick={() => open(forms.clinic())}>
-            Editar minha clínica
+            Editar clínica
           </button>
         )}
-        <h2 style={{ marginTop: 24 }}>Meu idioma</h2>
+        <h2 style={{ marginTop: 24 }}>Idioma</h2>
         <LanguagePicker value={locale} onChange={(v) => router.post('/locale', { locale: v })} />
       </section>
       <section className="panel">
-        <h2>Minha equipe</h2>
+        <h2>Equipe</h2>
         <table className="grid">
           <thead><tr><th>Nome</th><th>Papel</th></tr></thead>
           <tbody>

@@ -16,9 +16,9 @@ export default function Landing({ user }: { user: { name: string } | null }) {
         <nav className="land-nav">
           <a href="#como-funciona">Como funciona</a>
           {user
-            ? <Link className="btn light" href="/app">Abrir minha clínica</Link>
+            ? <Link className="btn light" href="/app">Abrir clínica</Link>
             : (<><Link href="/login">Entrar</Link>
-              <Link className="btn light" href="/register">Criar minha clínica</Link></>)}
+              <Link className="btn light" href="/register">Criar clínica</Link></>)}
         </nav>
       </header>
 
@@ -26,16 +26,16 @@ export default function Landing({ user }: { user: { name: string } | null }) {
         <h1>Eu cuido dos pets. A Zunna cuida do resto.</h1>
         <p>Agenda, prontuário com receita imprimível, vacinas com lembrete por e-mail, internação por baia,
           banho e tosa, pet shop com estoque e cobrança em Pix, cartão ou Mercado Pago — a clínica inteira
-          num prontuário só, com aba para cada parte do meu dia.</p>
+          num prontuário só, com aba para cada parte do dia.</p>
         <div className="land-cta">
           <Link className="btn light" href="/register">Começar agora</Link>
-          <Link className="btn ghost" href="/login">Já tenho conta</Link>
+          <Link className="btn ghost" href="/login">Acessar conta</Link>
         </div>
 
         <div className="record-sheet" aria-label="Prévia da agenda do dia (dados fictícios)">
           <div className="record-tab"><Paw size={26} /><span className="tab-word">Prontuário · hoje</span></div>
           <div className="record-body">
-            <h2>Minha agenda de hoje</h2>
+            <h2>Agenda de hoje</h2>
             <p className="record-meta">Prévia com dados fictícios da Clínica Horizonte Vet.</p>
             <div className="agenda-strip">
               {today.map((s) => (

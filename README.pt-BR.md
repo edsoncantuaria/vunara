@@ -38,7 +38,7 @@ php artisan schedule:work  # varredura diária às 08:00
 ```
 
 Primeiro uso: crio a conta de dono da clínica, cadastro tutores e pets (com foto) e marco a semana.
-Adiciono veterinários e recepção em "Minha clínica" — recepção agenda e vende, veterinário escreve
+Adiciono veterinários e recepção em "Clínica" — recepção agenda e vende, veterinário escreve
 no prontuário, dono vê relatórios e configurações.
 
 Só para capturas e testes, `SEED_DEMO=1 php artisan migrate:fresh --seed` carrega dados fictícios

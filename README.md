@@ -39,7 +39,7 @@ php artisan schedule:work  # daily reminder sweep at 08:00
 ```
 
 First use: create the clinic-owner account, register pet parents and pets (with photos), then book
-the week. Add veterinarians and front-desk staff from "My clinic" — front desk books and sells,
+the week. Add veterinarians and front-desk staff from "Clinic" — front desk books and sells,
 veterinarians write medical records, the owner sees reports and settings.
 
 For screenshots and tests only, `SEED_DEMO=1 php artisan migrate:fresh --seed` loads clearly
