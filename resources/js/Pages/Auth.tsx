@@ -24,7 +24,7 @@ export default function Auth({ mode, token, email }: Props) {
       <div className="auth-card">
         <a className="logo" href="/" style={{ color: 'var(--brick)' }}>
           <span className="seal" style={{ borderColor: 'var(--brick)' }}><Paw /></span>Zunna</a>
-        <h1>{mode === 'register' ? 'Criar minha clínica' : mode === 'reset' ? 'Trocar minha senha' : 'Entrar na minha clínica'}</h1>
+        <h1>{mode === 'register' ? 'Criar clínica' : mode === 'reset' ? 'Trocar senha' : 'Entrar na clínica'}</h1>
         <p className="sub">{mode === 'register'
           ? 'Eu cadastro a clínica e já abro a agenda. A equipe entra depois, com o papel de cada um.'
           : 'Agenda, prontuários e cobranças me esperando.'}</p>
@@ -45,15 +45,15 @@ export default function Auth({ mode, token, email }: Props) {
           else post('/login', { email: form.email, password: form.password });
         }}>
           {mode === 'register' && (<>
-            <Field label="Meu nome" error={errors.name}>
+            <Field label="Nome" error={errors.name}>
               <input value={form.name} onChange={(e) => set('name', e.target.value)} required autoComplete="name" /></Field>
-            <Field label="Nome da minha clínica" error={errors.clinic_name}>
+            <Field label="Nome da clínica" error={errors.clinic_name}>
               <input value={form.clinic_name} onChange={(e) => set('clinic_name', e.target.value)} required /></Field>
           </>)}
-          <Field label="Meu e-mail" error={errors.email}>
+          <Field label="E-mail" error={errors.email}>
             <input type="email" value={form.email} onChange={(e) => set('email', e.target.value)} required autoComplete="email" /></Field>
           {!forgot && (
-            <Field label={mode === 'reset' ? 'Nova senha' : 'Minha senha'} error={errors.password}>
+            <Field label={mode === 'reset' ? 'Nova senha' : 'Senha'} error={errors.password}>
               <input type="password" value={form.password} onChange={(e) => set('password', e.target.value)}
                 required minLength={8} autoComplete={mode === 'login' ? 'current-password' : 'new-password'} /></Field>
           )}
@@ -63,18 +63,18 @@ export default function Auth({ mode, token, email }: Props) {
                 onChange={(e) => set('password_confirmation', e.target.value)} required minLength={8} autoComplete="new-password" /></Field>
           )}
           <button className="btn" type="submit" disabled={busy} style={{ width: '100%', justifyContent: 'center' }}>
-            {forgot ? 'Enviar link de recuperação' : mode === 'register' ? 'Criar e abrir minha agenda' : mode === 'reset' ? 'Salvar nova senha' : 'Entrar'}
+            {forgot ? 'Enviar link de recuperação' : mode === 'register' ? 'Criar e abrir agenda' : mode === 'reset' ? 'Salvar nova senha' : 'Entrar'}
           </button>
         </form>
 
         <div className="auth-links">
           {mode === 'login' && !forgot && (
-            <button type="button" className="btn ghost" onClick={() => setForgot(true)}>Esqueci minha senha</button>)}
+            <button type="button" className="btn ghost" onClick={() => setForgot(true)}>Recuperar senha</button>)}
           {forgot && (
             <button type="button" className="btn ghost" onClick={() => setForgot(false)}>Voltar para entrar</button>)}
           {mode === 'login'
-            ? <Link href="/register">Ainda não tenho clínica</Link>
-            : <Link href="/login">Já tenho conta</Link>}
+            ? <Link href="/register">Criar clínica</Link>
+            : <Link href="/login">Acessar conta</Link>}
         </div>
       </div>
     </div>

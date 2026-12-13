@@ -1,7 +1,7 @@
 export type Locale = 'pt-BR' | 'en' | 'es';
 
 const dict = {
-  agenda: ['Minha agenda', 'My schedule', 'Mi agenda'],
+  agenda: ['Agenda', 'Schedule', 'Agenda'],
   prontuario: ['Prontuários', 'Medical records', 'Historias clínicas'],
   tutores: ['Tutores', 'Pet parents', 'Tutores'],
   internacao: ['Internação', 'Hospitalization', 'Internación'],
@@ -9,7 +9,7 @@ const dict = {
   banhotosa: ['Banho e tosa', 'Bath & grooming', 'Baño y peluquería'],
   cobrancas: ['Cobranças', 'Billing', 'Cobros'],
   relatorios: ['Relatórios', 'Reports', 'Informes'],
-  clinica: ['Minha clínica', 'My clinic', 'Mi clínica'],
+  clinica: ['Clínica', 'Clinic', 'Clínica'],
   today: ['Hoje', 'Today', 'Hoy'],
   newAppointment: ['Novo agendamento', 'New appointment', 'Nueva cita'],
   newPet: ['Cadastrar pet', 'Register a pet', 'Registrar mascota'],

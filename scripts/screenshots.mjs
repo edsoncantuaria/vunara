@@ -22,10 +22,10 @@ try {
   for (const width of [1440, 390]) {
     const page = await browser.newPage({ viewport: { width, height: width > 900 ? 900 : 844 } });
     await page.goto(`${base}/login`);
-    await page.getByLabel('Meu e-mail').fill('demo@zunna.test');
-    await page.getByLabel('Minha senha').fill('demo-zunna-2026');
+    await page.getByLabel('E-mail').fill('demo@zunna.test');
+    await page.getByLabel('Senha').fill('demo-zunna-2026');
     await page.getByRole('button', { name: 'Entrar' }).click();
-    await page.getByRole('heading', { name: 'Minha agenda' }).waitFor();
+    await page.getByRole('heading', { name: 'Agenda' }).waitFor();
     for (const [name, path] of shots) {
       await page.goto(`${base}${path}`);
       await page.waitForTimeout(600);
