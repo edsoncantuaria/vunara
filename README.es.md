@@ -18,7 +18,7 @@ English: [README.md](README.md) · Português: [README.pt-BR.md](README.pt-BR.md
 - **Laravel 12 + PHP 8.4+**: Eloquent, policies (dueño / veterinario / recepción), cola en base de
   datos para el recordatorio de vacunas, scheduler diario, Pint y PHPUnit con SQLite en memoria
 - **Inertia + React + TypeScript**, componentes propios (modal, aviso, selector, calendario y foto)
-- **SQLite** en desarrollo y pruebas; IBM Plex Sans; interfaz en pt-BR, inglés y español
+- **SQLite** en desarrollo y pruebas; Inter; interfaz en pt-BR, inglés y español
 
 ## Ejecutar
 

@@ -19,7 +19,7 @@ English: [README.md](README.md) · Español: [README.es.md](README.es.md)
   lembrete de vacina, scheduler diário, Pint e PHPUnit com SQLite em memória
 - **Inertia + React + TypeScript**, componentes próprios (modal, aviso, seletor, calendário e foto —
   zero UI nativa)
-- **SQLite** no dev e nos testes; IBM Plex Sans self-hosted; interface em pt-BR, inglês e espanhol,
+- **SQLite** no dev e nos testes; Inter self-hosted; interface em pt-BR, inglês e espanhol,
   em primeira pessoa
 
 ## Rodar

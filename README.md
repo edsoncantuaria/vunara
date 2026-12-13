@@ -6,7 +6,7 @@ exams, get vaccine reminders emailed to pet parents, manage kennels for hospital
 & grooming, sell from the pet shop with stock control, and charge invoices in full or in part
 (1–12 installments) via Pix, Stripe or Mercado Pago — with a receipt for the pet parent.
 
-![Zunna landing on a deep brick-red field with today's schedule sheet](docs/assets/landing-1440.png)
+![Zunna landing on a neutral field with today's schedule sheet](docs/assets/landing-1440.png)
 ![Week schedule with appointments and vaccines due](docs/assets/agenda-1440.png)
 ![Pet medical record with allergies, vaccines, progress notes and prescription](docs/assets/prontuario-1440.png)
 ![Pet shop with product photos, stock and point of sale](docs/assets/petshop-1440.png)
@@ -20,7 +20,7 @@ Português: [README.pt-BR.md](README.pt-BR.md) · Español: [README.es.md](READM
   feature tests on in-memory SQLite
 - **Inertia + React + TypeScript** front end, own components only (modal, toast, select, calendar,
   photo field — no native browser UI)
-- **SQLite** in development and tests; IBM Plex Sans, self-hosted; interface in pt-BR,
+- **SQLite** in development and tests; Inter, self-hosted; interface in pt-BR,
   English and Spanish, written in first person
 
 ## Run

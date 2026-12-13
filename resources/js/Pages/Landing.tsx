@@ -29,7 +29,7 @@ export default function Landing({ user }: { user: { name: string } | null }) {
           num prontuário só, com aba para cada parte do meu dia.</p>
         <div className="land-cta">
           <Link className="btn light" href="/register">Começar agora</Link>
-          <Link className="btn ghost" href="/login" style={{ color: '#F2F0EC', borderColor: 'rgba(242,240,236,.5)' }}>Já tenho conta</Link>
+          <Link className="btn ghost" href="/login">Já tenho conta</Link>
         </div>
 
         <div className="record-sheet" aria-label="Prévia da agenda do dia (dados fictícios)">
