@@ -26,8 +26,8 @@ export default function Auth({ mode, token, email }: Props) {
           <span className="seal" style={{ borderColor: 'var(--brick)' }}><Paw /></span>Zunna</a>
         <h1>{mode === 'register' ? 'Criar clínica' : mode === 'reset' ? 'Trocar senha' : 'Entrar na clínica'}</h1>
         <p className="sub">{mode === 'register'
-          ? 'Eu cadastro a clínica e já abro a agenda. A equipe entra depois, com o papel de cada um.'
-          : 'Agenda, prontuários e cobranças me esperando.'}</p>
+          ? 'Cadastre a clínica e abra a agenda. A equipe entra depois, com o papel de cada um.'
+          : 'Agenda, prontuários e cobranças em um só lugar.'}</p>
 
         {page.props.flash?.status && <p className="chip ok" role="status">{page.props.flash.status}</p>}
 
@@ -58,7 +58,7 @@ export default function Auth({ mode, token, email }: Props) {
                 required minLength={8} autoComplete={mode === 'login' ? 'current-password' : 'new-password'} /></Field>
           )}
           {(mode === 'register' || mode === 'reset') && !forgot && (
-            <Field label="Confirmo a senha">
+            <Field label="Confirmar senha">
               <input type="password" value={form.password_confirmation}
                 onChange={(e) => set('password_confirmation', e.target.value)} required minLength={8} autoComplete="new-password" /></Field>
           )}

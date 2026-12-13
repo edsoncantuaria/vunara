@@ -189,7 +189,7 @@ export function ChargeForm({ ctx, invoice, mode }: { ctx: Ctx; invoice: Invoice;
       onSubmit={() => f.submit(`/invoices/${invoice.id}/${mode}`, { amount_cents: cents }, ctx.close)}>
       <p>{invoice.description}<br />
         {t(ctx.locale, 'balance')}: <strong className="num">{money(balance, ctx.locale)}</strong></p>
-      <Field label="Valor agora (R$) — posso cobrar uma parte">
+      <Field label="Valor agora (R$) — cobrança total ou parcial">
         <input required inputMode="decimal" value={f.values.amount} onChange={(e) => f.set('amount', e.target.value)} /></Field>
       {mode === 'charge' ? (
         <Select label="Parcelas no cartão" value={f.values.installments} onChange={(v) => f.set('installments', v)}
@@ -198,7 +198,7 @@ export function ChargeForm({ ctx, invoice, mode }: { ctx: Ctx; invoice: Invoice;
             label: i === 0 ? `À vista — ${money(cents, ctx.locale)}` : `${i + 1}x de ${money(Math.round(cents / (i + 1)), ctx.locale)}`,
           }))} />
       ) : (
-        <Select label="Como recebi" value={f.values.method} onChange={(v) => f.set('method', v)}
+        <Select label="Forma de recebimento" value={f.values.method} onChange={(v) => f.set('method', v)}
           options={[
             { value: 'pix', label: 'Pix na conta da clínica' }, { value: 'dinheiro', label: 'Dinheiro' },
             { value: 'cartao', label: 'Cartão na maquininha' }, { value: 'transferencia', label: 'Transferência' },

@@ -1,8 +1,8 @@
 # Zunna
 
-Veterinary clinic and pet shop management in one medical record: I book the week, open each pet's
+Veterinary clinic and pet shop management in one medical record: book the week, open each pet's
 record with photo, breed, weight and allergies, write progress notes, print prescriptions, attach
-exams, get vaccine reminders emailed to pet parents, manage kennels for hospitalized pets, run bath
+exams, send vaccine reminders by email to pet parents, manage kennels for hospitalized pets, run bath
 & grooming, sell from the pet shop with stock control, and charge invoices in full or in part
 (1–12 installments) via Pix, Stripe or Mercado Pago — with a receipt for the pet parent.
 
@@ -21,7 +21,7 @@ Português: [README.pt-BR.md](README.pt-BR.md) · Español: [README.es.md](READM
 - **Inertia + React + TypeScript** front end, own components only (modal, toast, select, calendar,
   photo field — no native browser UI)
 - **SQLite** in development and tests; Inter, self-hosted; interface in pt-BR,
-  English and Spanish, written in first person
+  English and Spanish
 
 ## Run
 

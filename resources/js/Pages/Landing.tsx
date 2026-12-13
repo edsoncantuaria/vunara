@@ -23,7 +23,7 @@ export default function Landing({ user }: { user: { name: string } | null }) {
       </header>
 
       <section className="land-hero">
-        <h1>Eu cuido dos pets. A Zunna cuida do resto.</h1>
+        <h1>Foco nos pets. A Zunna cuida do resto.</h1>
         <p>Agenda, prontuário com receita imprimível, vacinas com lembrete por e-mail, internação por baia,
           banho e tosa, pet shop com estoque e cobrança em Pix, cartão ou Mercado Pago — a clínica inteira
           num prontuário só, com aba para cada parte do dia.</p>
@@ -51,17 +51,17 @@ export default function Landing({ user }: { user: { name: string } | null }) {
 
       <section className="land-points" id="como-funciona">
         <div><h3>Prontuário de verdade</h3>
-          <p>Cada pet tem foto, raça, peso e alergias no cadastro. Eu registro a evolução, emito a receita
-            imprimível e anexo exames no mesmo lugar.</p></div>
+          <p>Cada pet tem foto, raça, peso e alergias no cadastro. Registre a evolução, emita a receita
+            imprimível e anexe exames no mesmo lugar.</p></div>
         <div><h3>Vacina sem esquecer</h3>
-          <p>Registro a aplicação e a próxima dose; perto do vencimento, a Zunna lembra o tutor por e-mail,
+          <p>Registre a aplicação e a próxima dose; perto do vencimento, a Zunna lembra o tutor por e-mail,
             pela fila de envio da clínica.</p></div>
         <div><h3>Pet shop e cobrança juntos</h3>
-          <p>Vendo no balcão com baixa de estoque e cobro a fatura inteira ou uma parte agora, em 1 a 12x,
+          <p>Venda no balcão com baixa de estoque e cobre a fatura inteira ou uma parte agora, em 1 a 12x,
             com recibo para o tutor.</p></div>
         <div><h3>Equipe com papel certo</h3>
-          <p>Recepção agenda e vende; veterinário escreve no prontuário; eu, dono, vejo relatórios e
-            configuro a clínica. Cada um no seu acesso.</p></div>
+          <p>Recepção agenda e vende; veterinário escreve no prontuário; a gestão acompanha relatórios e
+            configura a clínica. Cada um no seu acesso.</p></div>
       </section>
 
       <footer className="land-foot">Zunna — gestão para clínica veterinária e pet shop. Interface em português, inglês e espanhol.</footer>
