@@ -1,6 +1,7 @@
 import { router } from '@inertiajs/react';
 import { useState } from 'react';
 import { Avatar, Info } from './ui';
+import { LanguagePicker } from './LanguagePicker';
 import { money, t, type Locale } from '../i18n';
 import type { Invoice, PanelProps, Pet } from '../types';
 
@@ -292,13 +293,8 @@ export function Clinica({ locale, data, open, forms }: SectionProps & {
         {isOwner && <button type="button" className="btn ghost" style={{ marginTop: 14 }}
           onClick={() => open(forms.clinic())}>Editar minha clínica</button>}
         <h2 style={{ marginTop: 24 }}>Meu idioma</h2>
-        <div className="locale-row">
-          {(['pt-BR', 'en', 'es'] as Locale[]).map((l) => (
-            <button type="button" key={l} className={locale === l ? 'on' : ''}
-              onClick={() => router.post('/locale', { locale: l })}>
-              {l === 'pt-BR' ? 'Português' : l === 'en' ? 'English' : 'Español'}</button>
-          ))}
-        </div>
+        <LanguagePicker value={locale}
+          onChange={(v) => router.post('/locale', { locale: v })} />
       </section>
       <section className="panel">
         <h2>Minha equipe</h2>
