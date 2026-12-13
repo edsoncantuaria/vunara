@@ -1,10 +1,10 @@
 # Zunna
 
-Gestão de clínica veterinária e pet shop num prontuário só: eu marco a semana, abro o prontuário de
-cada pet com foto, raça, peso e alergias, registro a evolução, imprimo a receita, anexo exames,
-lembro o tutor da vacina por e-mail, controlo as baias da internação, agendo banho e tosa, vendo no
-pet shop com baixa de estoque e cobro a fatura inteira ou uma parte (1–12x) via Pix, Stripe ou
-Mercado Pago — com recibo para o tutor.
+Gestão de clínica veterinária e pet shop num prontuário só: agenda da semana, prontuário de
+cada pet com foto, raça, peso e alergias, evolução registrada, receita imprimível, exames
+anexados, lembrete de vacina ao tutor por e-mail, baias da internação controladas, banho e
+tosa agendados, pet shop com baixa de estoque e fatura inteira ou parcial (1–12x) via Pix,
+Stripe ou Mercado Pago — com recibo para o tutor.
 
 ![Landing da Zunna em campo neutro com a folha da agenda de hoje](docs/assets/landing-1440.png)
 ![Agenda do dia com foto do pet nos compromissos e vacinas vencendo](docs/assets/agenda-1440.png)
@@ -19,8 +19,7 @@ English: [README.md](README.md) · Español: [README.es.md](README.es.md)
   lembrete de vacina, scheduler diário, Pint e PHPUnit com SQLite em memória
 - **Inertia + React + TypeScript**, componentes próprios (modal, aviso, seletor, calendário e foto —
   zero UI nativa)
-- **SQLite** no dev e nos testes; Inter self-hosted; interface em pt-BR, inglês e espanhol,
-  em primeira pessoa
+- **SQLite** no dev e nos testes; Inter self-hosted; interface em pt-BR, inglês e espanhol
 
 ## Rodar
 
@@ -37,8 +36,8 @@ php artisan queue:work     # e-mail de lembrete de vacina
 php artisan schedule:work  # varredura diária às 08:00
 ```
 
-Primeiro uso: crio a conta de dono da clínica, cadastro tutores e pets (com foto) e marco a semana.
-Adiciono veterinários e recepção em "Clínica" — recepção agenda e vende, veterinário escreve
+Primeiro uso: criar a conta de dono da clínica, cadastrar tutores e pets (com foto) e marcar a
+semana. Adicionar veterinários e recepção em "Clínica" — recepção agenda e vende, veterinário escreve
 no prontuário, dono vê relatórios e configurações.
 
 Só para capturas e testes, `SEED_DEMO=1 php artisan migrate:fresh --seed` carrega dados fictícios

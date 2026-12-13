@@ -1,10 +1,10 @@
 # Zunna
 
-Gestión de clínica veterinaria y tienda de mascotas en una sola historia clínica: reservo la semana,
-abro la historia de cada mascota con foto, raza, peso y alergias, registro la evolución, imprimo la
-receta, adjunto exámenes, recuerdo la vacuna al tutor por correo, controlo las jaulas de internación,
-agendo baño y peluquería, vendo con control de stock y cobro la factura entera o una parte (1–12
-cuotas) vía Pix, Stripe o Mercado Pago, con recibo para el tutor.
+Gestión de clínica veterinaria y tienda de mascotas en una sola historia clínica: agenda de la
+semana, historia de cada mascota con foto, raza, peso y alergias, evolución registrada, receta
+imprimible, exámenes adjuntos, recordatorio de vacuna al tutor por correo, jaulas de internación
+controladas, baño y peluquería agendados, tienda con control de stock y factura entera o parcial
+(1–12 cuotas) vía Pix, Stripe o Mercado Pago, con recibo para el tutor.
 
 ![Landing de Zunna en campo neutro con la hoja de la agenda de hoy](docs/assets/landing-1440.png)
 ![Agenda del día con foto de la mascota en las citas y vacunas por vencer](docs/assets/agenda-1440.png)

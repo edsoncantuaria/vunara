@@ -78,8 +78,8 @@ class AuthController extends Controller
         $status = Password::sendResetLink($request->only('email'));
 
         return back()->with('status', $status === Password::RESET_LINK_SENT
-            ? 'Enviei o link de recuperação para o seu e-mail.'
-            : 'Não consegui enviar agora. Confira o e-mail e tente de novo.');
+            ? 'Link de recuperação enviado para o seu e-mail.'
+            : 'Não foi possível enviar agora. Confira o e-mail e tente de novo.');
     }
 
     public function showReset(string $token)

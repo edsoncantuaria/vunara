@@ -68,7 +68,7 @@ class CareController extends Controller
         ]);
         $pet->vaccines()->create($data);
 
-        return back()->with('status', 'Vacina registrada; lembro o tutor por e-mail perto do vencimento.');
+        return back()->with('status', 'Vacina registrada; o tutor recebe lembrete por e-mail perto do vencimento.');
     }
 
     public function storeAppointment(Request $request)
