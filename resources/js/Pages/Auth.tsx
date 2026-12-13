@@ -1,6 +1,7 @@
 import { Link, router, usePage } from '@inertiajs/react';
 import { useState } from 'react';
 import { Field, Paw } from '../components/ui';
+import { LanguagePicker } from '../components/LanguagePicker';
 import type { Locale } from '../i18n';
 
 interface Props { mode: 'login' | 'register' | 'reset'; token?: string; email?: string }
@@ -31,11 +32,8 @@ export default function Auth({ mode, token, email }: Props) {
         {page.props.flash?.status && <p className="chip ok" role="status">{page.props.flash.status}</p>}
 
         {mode === 'register' && (
-          <div className="locale-row" role="group" aria-label="Idioma">
-            {(['pt-BR', 'en', 'es'] as Locale[]).map((l) => (
-              <button type="button" key={l} className={locale === l ? 'on' : ''} onClick={() => setLocale(l)}>
-                {l === 'pt-BR' ? 'Português' : l === 'en' ? 'English' : 'Español'}</button>
-            ))}
+          <div className="lang-field">
+            <LanguagePicker value={locale} onChange={(v) => setLocale(v as Locale)} />
           </div>
         )}
 

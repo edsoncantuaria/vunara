@@ -102,9 +102,6 @@ a{color:var(--brick-action)} button{font:inherit;cursor:pointer}
 .auth-card h1{margin:8px 0 4px;font-size:18px;font-weight:600}
 .auth-card .sub{color:var(--ink-2);margin:0 0 20px}
 .auth-links{display:flex;justify-content:space-between;gap:10px;margin-top:16px;flex-wrap:wrap}
-.locale-row{display:flex;gap:6px;margin-bottom:16px}
-.locale-row button{min-height:36px;padding:6px 14px;border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);font-weight:600}
-.locale-row button.on{background:var(--ink);color:#FFFFFF;border-color:var(--ink)}
 
 /* ---------- app: abas de prontuário ---------- */
 .app{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
@@ -181,3 +178,24 @@ table.grid td{padding:8px;border-bottom:1px solid var(--line);vertical-align:mid
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+
+/* seletor de idioma com bandeiras */
+.lang-field{margin-bottom:16px}
+.lang-picker{position:relative;display:inline-flex}
+.lang-btn{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:5px 8px;
+  border:1px solid var(--line);border-radius:6px;background:var(--surface);cursor:pointer;
+  font-size:12px;font-weight:600;color:var(--ink)}
+.lang-btn:hover{background:var(--bg)}
+.lang-flag{width:20px;height:15px;object-fit:cover;display:block;flex:none;border-radius:3px;
+  border:1px solid rgba(26,29,33,.22)}
+.lang-code{letter-spacing:.04em}
+.lang-list{position:absolute;top:calc(100% + 4px);right:0;z-index:60;min-width:128px;margin:0;
+  padding:4px;list-style:none;background:var(--surface);border:1px solid var(--line);
+  border-radius:6px;box-shadow:0 4px 16px rgba(26,29,33,.12)}
+.lang-picker-start .lang-list{left:0;right:auto}
+.lang-option{display:flex;align-items:center;gap:8px;width:100%;min-height:32px;padding:5px 8px;
+  text-align:left;background:none;border:none;border-radius:4px;cursor:pointer;font-size:12px;
+  font-weight:500;color:var(--ink)}
+.lang-option:hover{background:#EEF0F2}
+.lang-option.is-active{background:#EEF0F2;font-weight:600}
+.lang-check{margin-left:auto;font-size:12px}
