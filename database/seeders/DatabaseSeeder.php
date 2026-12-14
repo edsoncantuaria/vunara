@@ -23,7 +23,7 @@ class DatabaseSeeder extends Seeder
         if (env('SEED_DEMO') !== '1') {
             return;
         }
-        $clinic = Clinic::create(['name' => 'Clínica Horizonte Vet', 'photo' => 'demo/clinica.svg', 'phone' => '(21) 4002-8922', 'address' => 'Rua das Palmeiras, 120 — Botafogo']);
+        $clinic = Clinic::create(['name' => 'Clínica Horizonte Vet', 'photo' => 'demo/clinica.jpg', 'phone' => '(21) 4002-8922', 'address' => 'Rua das Palmeiras, 120 — Botafogo']);
         $owner = User::create(['name' => 'Marina Duarte', 'email' => 'demo@zunna.test', 'password' => Hash::make('demo-zunna-2026'), 'clinic_id' => $clinic->id, 'role' => 'owner']);
         $vet = User::create(['name' => 'Rafael Pires', 'email' => 'vet@zunna.test', 'password' => Hash::make('demo-zunna-2026'), 'clinic_id' => $clinic->id, 'role' => 'vet']);
         User::create(['name' => 'Lúcia Mendes', 'email' => 'recepcao@zunna.test', 'password' => Hash::make('demo-zunna-2026'), 'clinic_id' => $clinic->id, 'role' => 'reception']);
@@ -36,11 +36,11 @@ class DatabaseSeeder extends Seeder
         ])->map(fn ($t) => Tutor::create(['clinic_id' => $clinic->id, 'name' => $t[0], 'email' => $t[1], 'phone' => $t[2]]));
 
         $pets = collect([
-            ['Thor', 'Cão', 'Golden retriever', 28.4, 'Frango (coceira)', 0, 'demo/thor.svg'],
-            ['Mel', 'Gato', 'SRD', 4.1, null, 1, 'demo/mel.svg'],
-            ['Bento', 'Cão', 'Bulldog francês', 11.2, 'Dipirona', 2, 'demo/bento.svg'],
-            ['Frida', 'Gato', 'Siamês', 3.8, null, 3, 'demo/frida.svg'],
-            ['Zeca', 'Cão', 'Poodle', 6.5, null, 0, 'demo/zeca.svg'],
+            ['Thor', 'Cão', 'Golden retriever', 28.4, 'Frango (coceira)', 0, 'demo/thor.jpg'],
+            ['Mel', 'Gato', 'SRD', 4.1, null, 1, 'demo/mel.jpg'],
+            ['Bento', 'Cão', 'Bulldog francês', 11.2, 'Dipirona', 2, 'demo/bento.jpg'],
+            ['Frida', 'Gato', 'Siamês', 3.8, null, 3, 'demo/frida.jpg'],
+            ['Zeca', 'Cão', 'Poodle', 6.5, null, 0, 'demo/zeca.jpg'],
         ])->map(fn ($p) => Pet::create([
             'clinic_id' => $clinic->id, 'tutor_id' => $tutors[$p[5]]->id, 'name' => $p[0],
             'species' => $p[1], 'breed' => $p[2], 'weight_kg' => $p[3], 'allergies' => $p[4],
@@ -78,11 +78,11 @@ class DatabaseSeeder extends Seeder
         Hospitalization::create(['clinic_id' => $clinic->id, 'pet_id' => $pets[2]->id, 'kennel' => 'Baia 3', 'reason' => 'Observação pós-cirúrgica (castração)', 'admitted_at' => now()->subHours(5)]);
 
         foreach ([
-            ['Ração premium cães 10,1 kg', 'RAC-10', 28990, 14, 'demo/racao.svg'],
-            ['Areia higiênica gatos 12 kg', 'ARE-12', 7490, 32, 'demo/areia.svg'],
-            ['Antipulgas oral 10–20 kg', 'ANT-20', 15990, 8, 'demo/antipulgas.svg'],
-            ['Shampoo neutro pet 500 ml', 'SHA-500', 4290, 21, 'demo/shampoo.svg'],
-            ['Brinquedo mordedor de corda', 'BRI-01', 3490, 3, 'demo/brinquedo.svg'],
+            ['Ração premium cães 10,1 kg', 'RAC-10', 28990, 14, 'demo/racao.jpg'],
+            ['Areia higiênica gatos 12 kg', 'ARE-12', 7490, 32, 'demo/areia.jpg'],
+            ['Antipulgas oral 10–20 kg', 'ANT-20', 15990, 8, 'demo/antipulgas.jpg'],
+            ['Shampoo neutro pet 500 ml', 'SHA-500', 4290, 21, 'demo/shampoo.jpg'],
+            ['Brinquedo mordedor de corda', 'BRI-01', 3490, 3, 'demo/brinquedo.jpg'],
         ] as [$name, $sku, $price, $stock, $photo]) {
             Product::create(['clinic_id' => $clinic->id, 'name' => $name, 'sku' => $sku, 'price_cents' => $price, 'stock' => $stock, 'photo' => $photo]);
         }
