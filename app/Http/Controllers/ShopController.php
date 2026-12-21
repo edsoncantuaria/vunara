@@ -29,6 +29,24 @@ class ShopController extends Controller
         return back()->with('status', 'Produto cadastrado no pet shop.');
     }
 
+    public function updateProduct(Request $request, Product $product)
+    {
+        abort_unless($product->clinic_id === $request->user()->clinic_id, 403);
+        $data = $request->validate([
+            'name' => 'required|string|max:120', 'sku' => 'nullable|string|max:60',
+            'price_cents' => 'required|integer|min:0', 'stock' => 'required|integer|min:0',
+            'photo' => 'nullable|file|max:5120',
+        ]);
+        if ($request->hasFile('photo')) {
+            $data['photo'] = PhotoUpload::store($request->file('photo'), 'products');
+        } else {
+            unset($data['photo']);
+        }
+        $product->update($data);
+
+        return back()->with('status', 'Produto atualizado.');
+    }
+
     public function sale(Request $request)
     {
         $data = $request->validate([
@@ -38,6 +56,9 @@ class ShopController extends Controller
             'items.*.qty' => 'required|integer|min:1|max:999',
         ]);
         $clinicId = $request->user()->clinic_id;
+        if (! empty($data['tutor_id'])) {
+            Tutor::where('clinic_id', $clinicId)->findOrFail($data['tutor_id']);
+        }
         $invoice = DB::transaction(function () use ($data, $clinicId) {
             $total = 0;
             $lines = [];
@@ -81,6 +102,9 @@ class ShopController extends Controller
     public function charge(Request $request, Invoice $invoice)
     {
         abort_unless($invoice->clinic_id === $request->user()->clinic_id, 403);
+        if ($invoice->status === 'cancelled') {
+            throw ValidationException::withMessages(['amount_cents' => 'Fatura cancelada não pode ser cobrada.']);
+        }
         $data = $request->validate([
             'amount_cents' => 'required|integer|min:1', 'installments' => 'required|integer|min:1|max:12',
         ]);
@@ -101,6 +125,9 @@ class ShopController extends Controller
     public function confirm(Request $request, Invoice $invoice)
     {
         abort_unless($invoice->clinic_id === $request->user()->clinic_id, 403);
+        if ($invoice->status === 'cancelled') {
+            throw ValidationException::withMessages(['amount_cents' => 'Fatura cancelada não aceita novos recebimentos.']);
+        }
         $data = $request->validate([
             'amount_cents' => 'required|integer|min:1',
             'method' => 'required|in:dinheiro,pix,cartao,transferencia',
@@ -111,5 +138,23 @@ class ShopController extends Controller
         Payments::settle($invoice, $data['amount_cents'], $data['method']);
 
         return back()->with('status', 'Recebimento confirmado; recibo disponível na fatura.');
+    }
+
+    /** Cancel open or partial invoice while preserving payment history and receipts. */
+    public function cancelInvoice(Request $request, Invoice $invoice)
+    {
+        abort_unless($invoice->clinic_id === $request->user()->clinic_id, 403);
+        if ($invoice->status === 'paid') {
+            throw ValidationException::withMessages(['invoice' => 'Fatura já quitada não pode ser cancelada.']);
+        }
+        if ($invoice->status === 'cancelled') {
+            throw ValidationException::withMessages(['invoice' => 'Fatura já está cancelada.']);
+        }
+        $hadPaid = $invoice->paid_cents > 0;
+        $invoice->update(['status' => 'cancelled']);
+
+        return back()->with('status', $hadPaid
+            ? 'Fatura #'.$invoice->id.' cancelada; valores já pagos e recibo foram preservados.'
+            : 'Fatura #'.$invoice->id.' cancelada.');
     }
 }

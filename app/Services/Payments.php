@@ -20,6 +20,16 @@ class Payments
         return config('zunna.payment_provider', 'pix');
     }
 
+    public static function isConfigured(): bool
+    {
+        return match (self::provider()) {
+            'pix' => (bool) config('zunna.pix.key'),
+            'stripe' => (bool) config('zunna.stripe.secret_key'),
+            'mercadopago' => (bool) config('zunna.mercadopago.access_token'),
+            default => false,
+        };
+    }
+
     /** Start a charge for $amountCents (full or partial) on the invoice. */
     public static function charge(Invoice $invoice, int $amountCents, int $installments): array
     {
@@ -89,6 +99,15 @@ class Payments
     {
         return DB::transaction(function () use ($invoice, $amountCents, $method, $ref) {
             $invoice = Invoice::lockForUpdate()->findOrFail($invoice->id);
+            if ($ref) {
+                $existing = Payment::where('invoice_id', $invoice->id)->where('provider_ref', $ref)->first();
+                if ($existing) {
+                    return $existing;
+                }
+            }
+            if ($invoice->status === 'cancelled') {
+                throw new RuntimeException('Fatura cancelada não aceita novos pagamentos.');
+            }
             $amount = min($amountCents, $invoice->balanceCents());
             $payment = Payment::create([
                 'invoice_id' => $invoice->id, 'amount_cents' => $amount,

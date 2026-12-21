@@ -74,12 +74,23 @@ class AuthController extends Controller
     public function forgot(Request $request)
     {
         $request->validate(['email' => 'required|email']);
+        if (config('mail.default') === 'smtp' && empty(config('mail.mailers.smtp.host'))) {
+            return back()->withErrors([
+                'email' => 'SMTP não configurado no servidor. Configure MAIL_HOST e as credenciais de e-mail para enviar a recuperação de senha.',
+            ]);
+        }
         // Real SMTP via env; without it the mailer throws and the failure is visible.
-        $status = Password::sendResetLink($request->only('email'));
+        try {
+            $status = Password::sendResetLink($request->only('email'));
+        } catch (\Throwable $e) {
+            return back()->withErrors([
+                'email' => 'Falha ao enviar o e-mail de recuperação pelo servidor SMTP.',
+            ]);
+        }
 
         return back()->with('status', $status === Password::RESET_LINK_SENT
-            ? 'Link de recuperação enviado para o seu e-mail.'
-            : 'Não foi possível enviar agora. Confira o e-mail e tente de novo.');
+            ? 'Link de recuperação enviado para o e-mail informado.'
+            : 'Não foi possível enviar agora. Confira o e-mail e tente novamente.');
     }
 
     public function showReset(string $token)

@@ -11,6 +11,7 @@ use App\Models\Product;
 use App\Models\Tutor;
 use App\Models\User;
 use App\Models\Vaccine;
+use App\Services\Payments;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
@@ -49,16 +50,26 @@ class PanelController extends Controller
             'pets' => $pets,
             'appointments' => Appointment::where('clinic_id', $clinicId)->with(['pet.tutor', 'vet'])
                 ->where('starts_at', '>=', now()->subDays(7))->orderBy('starts_at')->get()
-                ->map(fn ($a) => ['id' => $a->id, 'pet_id' => $a->pet_id, 'pet' => $a->pet->name, 'photo' => self::photoUrl($a->pet->photo), 'tutor' => $a->pet->tutor->name, 'vet' => $a->vet?->name, 'type' => $a->type, 'starts_at' => $a->starts_at->toIso8601String(), 'duration_min' => $a->duration_min, 'status' => $a->status, 'notes' => $a->notes]),
+                ->map(fn ($a) => [
+                    'id' => $a->id, 'pet_id' => $a->pet_id, 'pet' => $a->pet->name,
+                    'photo' => self::photoUrl($a->pet->photo), 'allergies' => $a->pet->allergies,
+                    'tutor' => $a->pet->tutor->name, 'vet_id' => $a->vet_id, 'vet' => $a->vet?->name,
+                    'type' => $a->type, 'starts_at' => $a->starts_at->toIso8601String(),
+                    'duration_min' => $a->duration_min, 'status' => $a->status, 'notes' => $a->notes,
+                ]),
             'hospitalizations' => Hospitalization::where('clinic_id', $clinicId)->with('pet.tutor')->latest('admitted_at')->get()
-                ->map(fn ($h) => ['id' => $h->id, 'pet' => $h->pet->name, 'photo' => self::photoUrl($h->pet->photo), 'tutor' => $h->pet->tutor->name, 'kennel' => $h->kennel, 'reason' => $h->reason, 'admitted_at' => $h->admitted_at->toIso8601String(), 'discharged_at' => $h->discharged_at?->toIso8601String(), 'status' => $h->status]),
+                ->map(fn ($h) => ['id' => $h->id, 'pet_id' => $h->pet_id, 'pet' => $h->pet->name, 'photo' => self::photoUrl($h->pet->photo), 'tutor' => $h->pet->tutor->name, 'kennel' => $h->kennel, 'reason' => $h->reason, 'admitted_at' => $h->admitted_at->toIso8601String(), 'discharged_at' => $h->discharged_at?->toIso8601String(), 'status' => $h->status]),
             'products' => Product::where('clinic_id', $clinicId)->orderBy('name')->get()
                 ->map(fn ($p) => ['id' => $p->id, 'name' => $p->name, 'sku' => $p->sku, 'price_cents' => $p->price_cents, 'stock' => $p->stock, 'photo' => self::photoUrl($p->photo)]),
             'invoices' => Invoice::where('clinic_id', $clinicId)->with(['tutor', 'payments'])->latest()->get()
                 ->map(fn ($i) => ['id' => $i->id, 'description' => $i->description, 'tutor' => $i->tutor?->name, 'amount_cents' => $i->amount_cents, 'paid_cents' => $i->paid_cents, 'installments' => $i->installments, 'status' => $i->status, 'provider' => $i->provider, 'pix_payload' => $i->pix_payload, 'at' => $i->created_at->toDateString(), 'payments' => $i->payments->map(fn ($p) => ['id' => $p->id, 'amount_cents' => $p->amount_cents, 'method' => $p->method, 'at' => $p->created_at->toDateString()])]),
             'vaccinesDue' => Vaccine::whereHas('pet', fn ($q) => $q->where('clinic_id', $clinicId))
                 ->where('next_due_at', '<=', now()->addDays(30)->toDateString())->with('pet.tutor')->orderBy('next_due_at')->get()
-                ->map(fn ($v) => ['id' => $v->id, 'pet' => $v->pet->name, 'tutor' => $v->pet->tutor->name, 'name' => $v->name, 'next_due_at' => $v->next_due_at->toDateString(), 'reminded' => (bool) $v->reminded_at]),
+                ->map(fn ($v) => ['id' => $v->id, 'pet_id' => $v->pet_id, 'pet' => $v->pet->name, 'tutor' => $v->pet->tutor->name, 'name' => $v->name, 'next_due_at' => $v->next_due_at->toDateString(), 'reminded' => (bool) $v->reminded_at]),
+            'paymentConfig' => [
+                'provider' => Payments::provider(),
+                'configured' => Payments::isConfigured(),
+            ],
             'flash' => ['status' => session('status'), 'checkout_url' => session('checkout_url')],
         ]);
     }
@@ -99,5 +110,29 @@ class PanelController extends Controller
             'Content-Type' => 'text/csv; charset=UTF-8',
             'Content-Disposition' => 'attachment; filename="zunna-'.$kind.'.csv"',
         ]);
+    }
+
+    public function exportBackup(Request $request)
+    {
+        $user = $request->user();
+        abort_unless($user->can('report', $user->clinic), 403);
+        $clinicId = $user->clinic_id;
+
+        $payload = [
+            'exported_at' => now()->toIso8601String(),
+            'clinic' => $user->clinic->only('id', 'name', 'phone', 'address'),
+            'tutors' => Tutor::where('clinic_id', $clinicId)->orderBy('id')->get(['id', 'name', 'email', 'phone', 'created_at']),
+            'pets' => Pet::where('clinic_id', $clinicId)->with(['vaccines', 'records.prescriptions', 'exams'])->orderBy('id')->get(),
+            'appointments' => Appointment::where('clinic_id', $clinicId)->orderBy('starts_at')->get(),
+            'hospitalizations' => Hospitalization::where('clinic_id', $clinicId)->orderBy('admitted_at')->get(),
+            'products' => Product::where('clinic_id', $clinicId)->orderBy('id')->get(),
+            'invoices' => Invoice::where('clinic_id', $clinicId)->with('payments')->orderBy('id')->get(),
+        ];
+
+        $filename = 'zunna-backup-'.now()->toDateString().'.json';
+
+        return response()->json($payload, 200, [
+            'Content-Disposition' => 'attachment; filename="'.$filename.'"',
+        ], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
     }
 }

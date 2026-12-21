@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Jobs\SendVaccineReminder;
 use App\Mail\VaccineReminder;
+use App\Models\Appointment;
 use App\Models\Clinic;
 use App\Models\Invoice;
 use App\Models\Pet;
@@ -175,5 +176,127 @@ class ZunnaTest extends TestCase
             ->assertSessionHasNoErrors();
         $this->actingAs($this->owner)->post('/hospitalizations', ['pet_id' => $pet->id, 'kennel' => 'Baia 1', 'reason' => 'Outra'])
             ->assertSessionHasErrors('kennel');
+    }
+
+    public function test_edit_tutor_and_pet_and_cross_clinic_forbidden(): void
+    {
+        [$tutor, $pet] = $this->tutorPet();
+        $this->actingAs($this->owner)->patch("/tutors/{$tutor->id}", [
+            'name' => 'Ana Editada', 'email' => 'ana2@teste.com', 'phone' => '(11) 99999-0000',
+        ])->assertSessionHasNoErrors();
+        $this->assertSame('Ana Editada', $tutor->fresh()->name);
+
+        $this->actingAs($this->owner)->patch("/pets/{$pet->id}", [
+            'tutor_id' => $tutor->id, 'name' => 'Thor Atualizado', 'species' => 'Cão',
+            'breed' => 'Golden Retriever', 'weight_kg' => 30.5, 'allergies' => 'Frango e dipirona',
+        ])->assertSessionHasNoErrors();
+        $this->assertSame('Thor Atualizado', $pet->fresh()->name);
+        $this->assertSame('Frango e dipirona', $pet->fresh()->allergies);
+
+        $other = Clinic::create(['name' => 'Outra Clínica']);
+        $outsider = User::create(['name' => 'Outro', 'email' => 'outro@teste.com', 'password' => 'senha-forte-1', 'clinic_id' => $other->id, 'role' => 'owner']);
+        $this->actingAs($outsider)->patch("/tutors/{$tutor->id}", ['name' => 'Hack'])->assertForbidden();
+        $this->actingAs($outsider)->patch("/pets/{$pet->id}", ['tutor_id' => $tutor->id, 'name' => 'Hack', 'species' => 'Cão'])->assertForbidden();
+    }
+
+    public function test_confirm_reschedule_with_conflict_revalidation_and_complete_consultation(): void
+    {
+        [, $pet] = $this->tutorPet();
+        $vet2 = User::create(['name' => 'Vet Dois', 'email' => 'vet2@teste.com', 'password' => 'senha-forte-1', 'clinic_id' => $this->clinic->id, 'role' => 'vet']);
+
+        $this->actingAs($this->owner)->post('/appointments', [
+            'pet_id' => $pet->id, 'vet_id' => $this->owner->id, 'type' => 'consulta',
+            'starts_at' => '2026-12-22T09:00', 'duration_min' => 30,
+        ])->assertSessionHasNoErrors();
+        $this->actingAs($this->owner)->post('/appointments', [
+            'pet_id' => $pet->id, 'vet_id' => $this->owner->id, 'type' => 'consulta',
+            'starts_at' => '2026-12-22T10:00', 'duration_min' => 30,
+        ])->assertSessionHasNoErrors();
+
+        $first = Appointment::orderBy('id')->first();
+        $second = Appointment::orderByDesc('id')->first();
+
+        // Confirm
+        $this->actingAs($this->owner)->patch("/appointments/{$first->id}", ['status' => 'confirmed'])
+            ->assertSessionHasNoErrors();
+        $this->assertSame('confirmed', $first->fresh()->status);
+
+        // Reschedule into occupied slot for same vet -> blocked
+        $this->actingAs($this->owner)->patch("/appointments/{$first->id}", [
+            'starts_at' => '2026-12-22T10:15', 'duration_min' => 30,
+        ])->assertSessionHasErrors('starts_at');
+
+        // Reschedule to another vet at 10:15 -> allowed
+        $this->actingAs($this->owner)->patch("/appointments/{$first->id}", [
+            'vet_id' => $vet2->id, 'starts_at' => '2026-12-22T10:15', 'duration_min' => 45, 'type' => 'retorno',
+        ])->assertSessionHasNoErrors();
+        $this->assertSame($vet2->id, $first->fresh()->vet_id);
+        $this->assertSame('retorno', $first->fresh()->type);
+
+        // Complete consultation linking medical record + prescription + invoice + follow-up return
+        $this->actingAs($this->owner)->post("/appointments/{$first->id}/complete", [
+            'diagnosis' => 'Dermatite leve',
+            'evolution' => 'Lesão em remissão após banho terapêutico.',
+            'prescription' => 'Shampoo clorexidina 2x por semana.',
+            'charge_amount_cents' => 22000,
+            'follow_up_starts_at' => '2026-12-29T10:00',
+        ])->assertSessionHasNoErrors();
+
+        $this->assertSame('done', $first->fresh()->status);
+        $this->assertDatabaseHas('medical_records', ['appointment_id' => $first->id, 'diagnosis' => 'Dermatite leve']);
+        $this->assertDatabaseHas('prescriptions', ['content' => 'Shampoo clorexidina 2x por semana.']);
+        $this->assertDatabaseHas('invoices', ['amount_cents' => 22000, 'tutor_id' => $pet->tutor_id]);
+        $this->assertDatabaseHas('appointments', ['type' => 'retorno', 'pet_id' => $pet->id, 'status' => 'scheduled']);
+
+        // Cancel second appointment preserves history
+        $this->actingAs($this->owner)->patch("/appointments/{$second->id}", ['status' => 'cancelled'])
+            ->assertSessionHasNoErrors();
+        $this->assertSame('cancelled', $second->fresh()->status);
+    }
+
+    public function test_cancel_invoice_preserves_paid_history_and_webhook_is_idempotent(): void
+    {
+        [$tutor] = $this->tutorPet();
+        config(['zunna.payment_provider' => 'pix', 'zunna.pix.key' => 'clinica@teste.com', 'zunna.pix.webhook_secret' => 'segredo-teste']);
+        $invoice = Invoice::create(['clinic_id' => $this->clinic->id, 'tutor_id' => $tutor->id, 'description' => 'Cirurgia', 'amount_cents' => 50000]);
+        $this->actingAs($this->owner)->post("/invoices/{$invoice->id}/charge", ['amount_cents' => 20000, 'installments' => 1])
+            ->assertSessionHasNoErrors();
+        $invoice->refresh();
+
+        $body = json_encode(['txid' => $invoice->provider_ref, 'valor' => '200.00', 'endToEndId' => 'E-IDEMP-1']);
+        $signature = hash_hmac('sha256', $body, 'segredo-teste');
+        $this->call('POST', '/webhooks/pix', [], [], [], ['HTTP_X_ZUNNA_SIGNATURE' => $signature, 'CONTENT_TYPE' => 'application/json'], $body)->assertOk();
+        $this->call('POST', '/webhooks/pix', [], [], [], ['HTTP_X_ZUNNA_SIGNATURE' => $signature, 'CONTENT_TYPE' => 'application/json'], $body)->assertOk();
+        $this->assertSame(20000, $invoice->fresh()->paid_cents);
+        $this->assertSame(1, $invoice->payments()->count());
+
+        // Cancel partial invoice: preserves paid_cents and payment history, zeroes balance, blocks new charges
+        $this->actingAs($this->owner)->patch("/invoices/{$invoice->id}/cancel")->assertSessionHasNoErrors();
+        $invoice->refresh();
+        $this->assertSame('cancelled', $invoice->status);
+        $this->assertSame(20000, $invoice->paid_cents);
+        $this->assertSame(0, $invoice->balanceCents());
+        $this->actingAs($this->owner)->post("/invoices/{$invoice->id}/confirm", ['amount_cents' => 1000, 'method' => 'pix'])
+            ->assertSessionHasErrors('amount_cents');
+        $this->actingAs($this->owner)->get("/invoices/{$invoice->id}/receipt")->assertOk()->assertSee('Cancelada')->assertSee('200,00');
+    }
+
+    public function test_edit_product_backup_export_and_smtp_missing_fails_visibly(): void
+    {
+        $product = Product::create(['clinic_id' => $this->clinic->id, 'name' => 'Ração', 'price_cents' => 10000, 'stock' => 5]);
+        $this->actingAs($this->owner)->patch("/products/{$product->id}", [
+            'name' => 'Ração 15kg', 'sku' => 'RAC-15', 'price_cents' => 15000, 'stock' => 8,
+        ])->assertSessionHasNoErrors();
+        $this->assertSame('Ração 15kg', $product->fresh()->name);
+        $this->assertSame(8, $product->fresh()->stock);
+
+        // Backup export allowed for owner, forbidden for reception
+        $this->actingAs($this->owner)->get('/reports/backup.json')->assertOk()->assertJsonPath('clinic.name', 'Clínica Teste');
+        $reception = User::create(['name' => 'Recep', 'email' => 'rec2@teste.com', 'password' => 'senha-forte-1', 'clinic_id' => $this->clinic->id, 'role' => 'reception']);
+        $this->actingAs($reception)->get('/reports/backup.json')->assertForbidden();
+
+        // Missing SMTP host fails visibly
+        config(['mail.default' => 'smtp', 'mail.mailers.smtp.host' => '']);
+        $this->post('/forgot-password', ['email' => 'dona@teste.com'])->assertSessionHasErrors('email');
     }
 }

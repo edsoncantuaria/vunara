@@ -1,31 +1,34 @@
 {
   "nome": "Zunna",
   "slug": "zunna",
-  "descricao": "Gestão de clínica veterinária e pet shop: agenda, prontuário, vacinas, internação, banho e tosa, pet shop e cobrança.",
+  "descricao": "Gestão de clínica veterinária e pet shop: agenda por veterinário, prontuário, vacinas com lembrete por e-mail, exames, internação por baia, banho e tosa, pet shop com estoque e cobrança total ou parcial (1–12x) com recibo.",
   "paleta": [
-    "#6E0F14 campo-vermelho-tijolo",
-    "#3D060A campo-profundo",
-    "#8C1D18 acao-tijolo",
-    "#ECE9E6 app-fundo",
-    "#FFFFFF superficie",
-    "#241417 tinta",
-    "#5C4A4D tinta-secundaria",
-    "#2F5D3A ok-verde-musgo",
-    "#7A4A08 aviso-ocre-escuro",
-    "#8C1D18 erro-tijolo"
+    "#E9EAF0 trabalho-cinza-lavanda",
+    "#FAFAFC superficie",
+    "#2E2A5A sidebar-indigo-profundo",
+    "#1E1C2E tinta",
+    "#55526B tinta-secundaria",
+    "#D5D7E4 borda",
+    "#4338CA acento-indigo",
+    "#156A43 ok-verde-vacina-pago-alta",
+    "#92510A aviso-ambar-vencendo-parcial",
+    "#B42318 erro-vermelho-alergia-atraso",
+    "#1D4ED8 info-azul"
   ],
   "fontes": [
-    "Nunito Sans"
+    "Radio Canada Big Variable (@fontsource-variable/radio-canada-big, peso máx 600, tabular-nums)"
   ],
-  "forma": "prontuário com aba lateral vertical e pegada contida como selo, raio 6-8 sem pílula",
-  "navegacao": "abas de prontuário na lateral esquerda que viram barra inferior no celular, tela principal é a agenda da semana com vacinas vencendo",
+  "forma": "linhas retas de mesa de exame, colunas por veterinário com marcador lateral de estado 3px, fichas e drawers raio máx 6px sem sombra decorativa; ícone PawPrint (lucide-react) em selo quadrado índigo #2E2A5A",
+  "navegacao": "sidebar índigo #2E2A5A colapsável para coluna só-ícones (64px, tooltip próprio, aria-label, estado persistido), sem numeração/contador no menu; barra inferior fixa no celular 390 com destinos principais e Mais",
   "anti_padrao": [
-    "hero em 2 colunas",
-    "grade de cards iguais",
-    "sidebar padrão",
-    "pastel dominante",
-    "trio clonado"
+    "campo vermelho-tijolo saturado",
+    "prontuário com abas de pasta e carimbo rotacionado",
+    "fonte arredondada",
+    "branco+Inter+CTA-preto",
+    "sombra decorativa ou gradiente",
+    "controles nativos do navegador"
   ],
-  "campo": "vermelho-tijolo profundo matiz 0 (#6E0F14 / #3D060A) dominante na landing e nas abas laterais do app, folha clara do prontuário deslocada e app neutro denso (#ECE9E6) com tijolo contido em ação (#8C1D18), foco e selo",
-  "layout": "Conceito: prontuário aberto sobre a mesa tijolo da clínica, com abas laterais verticais reais (Agenda, Prontuário, Vacinas, Banho e tosa, Pet shop) que trocam a folha e viram abas superiores no celular 390; prova interativa com dados fictícios rotulados (Thor, Mel, Bento, Frida) e carimbo de vacina com pegada como selo; linhas de prontuário com rótulo lateral abaixo sem grade de cards; app logado com capa lateral tijolo e aba ativa saindo para a folha neutra densa; fonte Nunito Sans Variable self-hosted; animação-assinatura: folha assenta (translateY+opacity) ao trocar aba e carimbo de vacina assenta com escala/rotação suave, desligadas em prefers-reduced-motion"
+  "campo": "cinza-lavanda frio #E9EAF0 no trabalho e na landing, superfície #FAFAFC, sidebar índigo profundo contido #2E2A5A restrita à navegação e acento índigo #4338CA em ação primária, foco e links",
+  "layout": "Recepção e mesa de exame: landing editorial assimétrica sobre cinza-lavanda frio com foto real de consulta veterinária em moldura reta, prova interativa com a regra real (pet exemplo rotulado → agendar → prontuário com alergia/vacina → concluir com evolução/receita → cobrança parcial → recibo) e seções em linhas limpas; app com agenda do dia em linha do tempo por veterinário (colunas desktop, lista por horário celular 390), prontuário em drawer/página sob demanda e vacinas vencendo como exceção acionável",
+  "movimento": "bloco de consulta assenta na coluna do veterinário e drawer de prontuário/cobrança desliza da borda direita (transform/opacity); prova interativa da landing avança o ciclo clínico com transição suave de foco; estático em prefers-reduced-motion"
 }

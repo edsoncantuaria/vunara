@@ -11,6 +11,7 @@
         "screenshots": "npm run build && node scripts/screenshots.mjs"
     },
     "devDependencies": {
+        "@axe-core/playwright": "^4.14.1",
         "@playwright/test": "^1.66.0",
         "@tailwindcss/vite": "^4.0.0",
         "@types/react": "^19.3.3",
@@ -24,8 +25,9 @@
         "vite": "^7.0.7"
     },
     "dependencies": {
-        "@fontsource-variable/nunito-sans": "^5.3.1",
+        "@fontsource-variable/radio-canada-big": "^5.3.1",
         "@inertiajs/react": "^3.11.0",
+        "lucide-react": "^1.94.0",
         "react": "^19.3.1",
         "react-dom": "^19.3.1"
     },
