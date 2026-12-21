@@ -1,0 +1,15 @@
+{
+  "name": "Zunna — Clínica Veterinária e Pet Shop",
+  "short_name": "Zunna",
+  "start_url": "/app",
+  "display": "standalone",
+  "background_color": "#E9EAF0",
+  "theme_color": "#2E2A5A",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

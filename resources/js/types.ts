@@ -15,11 +15,12 @@ export interface Pet {
   vaccines: Vaccine[]; records: RecordEntry[]; exams: Exam[];
 }
 export interface Appointment {
-  id: number; pet_id: number; pet: string; photo: string | null; tutor: string; vet: string | null;
+  id: number; pet_id: number; pet: string; photo: string | null; allergies: string | null;
+  tutor: string; vet_id: number | null; vet: string | null;
   type: string; starts_at: string; duration_min: number; status: string; notes: string | null;
 }
 export interface Hospitalization {
-  id: number; pet: string; photo: string | null; tutor: string; kennel: string; reason: string;
+  id: number; pet_id: number; pet: string; photo: string | null; tutor: string; kennel: string; reason: string;
   admitted_at: string; discharged_at: string | null; status: string;
 }
 export interface Product { id: number; name: string; sku: string | null; price_cents: number; stock: number; photo: string | null }
@@ -29,11 +30,14 @@ export interface Invoice {
   installments: number; status: string; provider: string | null; pix_payload: string | null;
   at: string; payments: Payment[];
 }
-export interface VaccineDue { id: number; pet: string; tutor: string; name: string; next_due_at: string; reminded: boolean }
+export interface VaccineDue { id: number; pet_id: number; pet: string; tutor: string; name: string; next_due_at: string; reminded: boolean }
+export interface PaymentConfig { provider: string; configured: boolean }
+
 export interface PanelProps {
   me: Me; clinic: Clinic; staff: Staff[]; tutors: Tutor[]; pets: Pet[];
   appointments: Appointment[]; hospitalizations: Hospitalization[]; products: Product[];
   invoices: Invoice[]; vaccinesDue: VaccineDue[];
+  paymentConfig: PaymentConfig;
   flash: { status: string | null; checkout_url: string | null };
   errors: Record<string, string>;
 }
