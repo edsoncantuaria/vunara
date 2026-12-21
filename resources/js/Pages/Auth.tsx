@@ -10,7 +10,7 @@ export default function Auth({ mode, token, email }: Props) {
   const page = usePage<{ errors: Record<string, string>; flash: { status: string | null } }>();
   const errors = page.props.errors ?? {};
   const [locale, setLocale] = useState<Locale>(() => {
-    const saved = typeof window !== 'undefined' ? window.localStorage.getItem('zunna.locale') : null;
+    const saved = typeof window !== 'undefined' ? window.localStorage.getItem('vunara.locale') : null;
     return (saved === 'en' || saved === 'es' || saved === 'pt-BR') ? saved : 'pt-BR';
   });
   const [form, setForm] = useState({ name: '', clinic_name: '', email: email ?? '', password: '', password_confirmation: '' });
@@ -20,7 +20,7 @@ export default function Auth({ mode, token, email }: Props) {
   const changeLocale = (next: string) => {
     const l = next as Locale;
     setLocale(l);
-    window.localStorage.setItem('zunna.locale', l);
+    window.localStorage.setItem('vunara.locale', l);
   };
   const set = (k: string, v: string) => setForm({ ...form, [k]: v });
   const post = (url: string, data: object) => {
@@ -34,7 +34,7 @@ export default function Auth({ mode, token, email }: Props) {
         <div className="auth-top">
           <a className="logo" href="/">
             <BrandSeal size={17} />
-            <span>Zunna</span>
+            <span>Vunara</span>
           </a>
           <LanguagePicker value={locale} onChange={changeLocale} />
         </div>

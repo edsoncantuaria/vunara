@@ -2,4 +2,4 @@
 
 use Illuminate\Support\Facades\Schedule;
 
-Schedule::command('zunna:vaccine-reminders')->dailyAt('08:00');
+Schedule::command('vunara:vaccine-reminders')->dailyAt('08:00');

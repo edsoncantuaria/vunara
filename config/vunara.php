@@ -4,7 +4,7 @@ return [
     'payment_provider' => env('PAYMENT_PROVIDER', 'pix'),
     'pix' => [
         'key' => env('PIX_KEY'),
-        'receiver_name' => env('PIX_RECEIVER_NAME', 'ZUNNA'),
+        'receiver_name' => env('PIX_RECEIVER_NAME', 'VUNARA'),
         'receiver_city' => env('PIX_RECEIVER_CITY', 'SAO PAULO'),
         'webhook_secret' => env('PIX_WEBHOOK_SECRET'),
     ],

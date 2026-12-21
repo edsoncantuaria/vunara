@@ -8,7 +8,7 @@ use Illuminate\Console\Command;
 
 class VaccineReminders extends Command
 {
-    protected $signature = 'zunna:vaccine-reminders';
+    protected $signature = 'vunara:vaccine-reminders';
 
     protected $description = 'Enfileira lembretes de vacina vencendo em até 7 dias';
 

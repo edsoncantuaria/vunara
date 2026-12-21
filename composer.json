@@ -1,8 +1,8 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "edsoncantuaria/zunna",
+    "name": "edsoncantuaria/vunara",
     "type": "project",
-    "description": "Zunna — gestão de clínica veterinária e pet shop (Laravel 12, Inertia, React).",
+    "description": "Vunara — gestão de clínica veterinária e pet shop (Laravel 12, Inertia, React).",
     "keywords": [
         "laravel",
         "framework"

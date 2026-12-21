@@ -19,7 +19,7 @@ use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
-class ZunnaTest extends TestCase
+class VunaraTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -136,7 +136,7 @@ class ZunnaTest extends TestCase
     public function test_pix_charge_and_signed_webhook_settles(): void
     {
         [$tutor] = $this->tutorPet();
-        config(['zunna.payment_provider' => 'pix', 'zunna.pix.key' => 'clinica@teste.com', 'zunna.pix.webhook_secret' => 'segredo-teste']);
+        config(['vunara.payment_provider' => 'pix', 'vunara.pix.key' => 'clinica@teste.com', 'vunara.pix.webhook_secret' => 'segredo-teste']);
         $invoice = Invoice::create(['clinic_id' => $this->clinic->id, 'tutor_id' => $tutor->id, 'description' => 'Banho', 'amount_cents' => 12000]);
         $this->actingAs($this->owner)->post("/invoices/{$invoice->id}/charge", ['amount_cents' => 6000, 'installments' => 2])
             ->assertSessionHasNoErrors();
@@ -145,10 +145,10 @@ class ZunnaTest extends TestCase
         $this->assertStringStartsWith('000201', $invoice->pix_payload);
 
         $body = json_encode(['txid' => $invoice->provider_ref, 'valor' => '60.00', 'endToEndId' => 'E123']);
-        $this->call('POST', '/webhooks/pix', [], [], [], ['HTTP_X_ZUNNA_SIGNATURE' => 'errada', 'CONTENT_TYPE' => 'application/json'], $body)
+        $this->call('POST', '/webhooks/pix', [], [], [], ['HTTP_X_VUNARA_SIGNATURE' => 'errada', 'CONTENT_TYPE' => 'application/json'], $body)
             ->assertUnauthorized();
         $signature = hash_hmac('sha256', $body, 'segredo-teste');
-        $this->call('POST', '/webhooks/pix', [], [], [], ['HTTP_X_ZUNNA_SIGNATURE' => $signature, 'CONTENT_TYPE' => 'application/json'], $body)
+        $this->call('POST', '/webhooks/pix', [], [], [], ['HTTP_X_VUNARA_SIGNATURE' => $signature, 'CONTENT_TYPE' => 'application/json'], $body)
             ->assertOk();
         $this->assertSame('partial', $invoice->fresh()->status);
         $this->assertSame(6000, $invoice->fresh()->paid_cents);
@@ -159,7 +159,7 @@ class ZunnaTest extends TestCase
         Queue::fake();
         [, $pet] = $this->tutorPet();
         Vaccine::create(['pet_id' => $pet->id, 'name' => 'V10', 'next_due_at' => now()->addDays(3)->toDateString()]);
-        $this->artisan('zunna:vaccine-reminders')->assertSuccessful();
+        $this->artisan('vunara:vaccine-reminders')->assertSuccessful();
         Queue::assertPushed(SendVaccineReminder::class);
 
         Mail::fake();
@@ -257,7 +257,7 @@ class ZunnaTest extends TestCase
     public function test_cancel_invoice_preserves_paid_history_and_webhook_is_idempotent(): void
     {
         [$tutor] = $this->tutorPet();
-        config(['zunna.payment_provider' => 'pix', 'zunna.pix.key' => 'clinica@teste.com', 'zunna.pix.webhook_secret' => 'segredo-teste']);
+        config(['vunara.payment_provider' => 'pix', 'vunara.pix.key' => 'clinica@teste.com', 'vunara.pix.webhook_secret' => 'segredo-teste']);
         $invoice = Invoice::create(['clinic_id' => $this->clinic->id, 'tutor_id' => $tutor->id, 'description' => 'Cirurgia', 'amount_cents' => 50000]);
         $this->actingAs($this->owner)->post("/invoices/{$invoice->id}/charge", ['amount_cents' => 20000, 'installments' => 1])
             ->assertSessionHasNoErrors();
@@ -265,8 +265,8 @@ class ZunnaTest extends TestCase
 
         $body = json_encode(['txid' => $invoice->provider_ref, 'valor' => '200.00', 'endToEndId' => 'E-IDEMP-1']);
         $signature = hash_hmac('sha256', $body, 'segredo-teste');
-        $this->call('POST', '/webhooks/pix', [], [], [], ['HTTP_X_ZUNNA_SIGNATURE' => $signature, 'CONTENT_TYPE' => 'application/json'], $body)->assertOk();
-        $this->call('POST', '/webhooks/pix', [], [], [], ['HTTP_X_ZUNNA_SIGNATURE' => $signature, 'CONTENT_TYPE' => 'application/json'], $body)->assertOk();
+        $this->call('POST', '/webhooks/pix', [], [], [], ['HTTP_X_VUNARA_SIGNATURE' => $signature, 'CONTENT_TYPE' => 'application/json'], $body)->assertOk();
+        $this->call('POST', '/webhooks/pix', [], [], [], ['HTTP_X_VUNARA_SIGNATURE' => $signature, 'CONTENT_TYPE' => 'application/json'], $body)->assertOk();
         $this->assertSame(20000, $invoice->fresh()->paid_cents);
         $this->assertSame(1, $invoice->payments()->count());
 

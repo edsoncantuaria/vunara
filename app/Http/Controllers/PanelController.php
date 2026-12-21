@@ -108,7 +108,7 @@ class PanelController extends Controller
 
         return response($csv."\n", 200, [
             'Content-Type' => 'text/csv; charset=UTF-8',
-            'Content-Disposition' => 'attachment; filename="zunna-'.$kind.'.csv"',
+            'Content-Disposition' => 'attachment; filename="vunara-'.$kind.'.csv"',
         ]);
     }
 
@@ -129,7 +129,7 @@ class PanelController extends Controller
             'invoices' => Invoice::where('clinic_id', $clinicId)->with('payments')->orderBy('id')->get(),
         ];
 
-        $filename = 'zunna-backup-'.now()->toDateString().'.json';
+        $filename = 'vunara-backup-'.now()->toDateString().'.json';
 
         return response()->json($payload, 200, [
             'Content-Disposition' => 'attachment; filename="'.$filename.'"',

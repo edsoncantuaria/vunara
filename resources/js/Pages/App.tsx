@@ -62,7 +62,7 @@ export default function App(props: PanelProps) {
 
   const [tab, setTab] = useState(() => new URLSearchParams(window.location.search).get('tab') ?? 'agenda');
   const [collapsed, setCollapsed] = useState(() => {
-    try { return window.localStorage.getItem('zunna.sidebar.collapsed') === '1'; } catch { return false; }
+    try { return window.localStorage.getItem('vunara.sidebar.collapsed') === '1'; } catch { return false; }
   });
   const [moreOpen, setMoreOpen] = useState(false);
   const [selectedPetId, setSelectedPetId] = useState<number | null>(null);
@@ -72,7 +72,7 @@ export default function App(props: PanelProps) {
   const toggleSidebar = () => {
     setCollapsed((prev) => {
       const next = !prev;
-      try { window.localStorage.setItem('zunna.sidebar.collapsed', next ? '1' : '0'); } catch { /* ignore */ }
+      try { window.localStorage.setItem('vunara.sidebar.collapsed', next ? '1' : '0'); } catch { /* ignore */ }
       return next;
     });
   };
@@ -131,9 +131,9 @@ export default function App(props: PanelProps) {
     <div className={`app${collapsed ? ' is-collapsed' : ''}`}>
       <aside className={`sidebar${collapsed ? ' is-collapsed' : ''}`}>
         <div className="sidebar-top">
-          <a className="logo" href="/" aria-label="Zunna">
+          <a className="logo" href="/" aria-label="Vunara">
             <BrandSeal size={17} />
-            {!collapsed && <span>Zunna</span>}
+            {!collapsed && <span>Vunara</span>}
           </a>
           <Tooltip text={t(locale, collapsed ? 'expandSidebar' : 'collapseSidebar')} show={collapsed}>
             <button

@@ -173,7 +173,7 @@ const FAQS: Record<Locale, { q: string; a: string }[]> = {
 export default function Landing({ user }: { user: { name: string; locale?: Locale } | null }) {
   const [locale, setLocale] = useState<Locale>(() => {
     if (user?.locale) return user.locale;
-    const saved = typeof window !== 'undefined' ? window.localStorage.getItem('zunna.locale') : null;
+    const saved = typeof window !== 'undefined' ? window.localStorage.getItem('vunara.locale') : null;
     return (saved === 'en' || saved === 'es' || saved === 'pt-BR') ? saved : 'pt-BR';
   });
 
@@ -188,7 +188,7 @@ export default function Landing({ user }: { user: { name: string; locale?: Local
   const changeLocale = (next: string) => {
     const l = next as Locale;
     setLocale(l);
-    window.localStorage.setItem('zunna.locale', l);
+    window.localStorage.setItem('vunara.locale', l);
   };
 
   return (
@@ -196,7 +196,7 @@ export default function Landing({ user }: { user: { name: string; locale?: Local
       <header className="land-top">
         <a className="logo" href="/">
           <BrandSeal size={17} />
-          <span>Zunna</span>
+          <span>Vunara</span>
         </a>
         <nav className="land-nav" aria-label={t(locale, 'clinica')}>
           <a href="#fluxo">{t(locale, 'landHowItWorks')}</a>
@@ -263,7 +263,7 @@ export default function Landing({ user }: { user: { name: string; locale?: Local
 
           <div className="proof-workbench">
             <div className="proof-steps" role="tablist" aria-label={t(locale, 'landProofTitle')}>
-              {STEPS.map((item, idx) => (
+              {STEPS.map((item) => (
                 <button
                   key={item.id}
                   type="button"
@@ -274,7 +274,6 @@ export default function Landing({ user }: { user: { name: string; locale?: Local
                   className={`proof-step${step === item.id ? ' is-active' : ''}`}
                   onClick={() => setStep(item.id)}
                 >
-                  <span className="proof-step-num num">0{idx + 1}</span>
                   <span>{item.label[locale]}</span>
                 </button>
               ))}

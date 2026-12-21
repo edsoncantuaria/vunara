@@ -1,4 +1,4 @@
-# Zunna
+# Vunara
 
 Gestão de clínica veterinária e pet shop na mesma bancada: agenda por veterinário com trava de
 choque, tutores e pets com foto, raça, peso e alergias sempre visíveis, prontuário com evolução e
@@ -6,7 +6,7 @@ receita imprimível, vacinas com lembrete por e-mail em fila, exames PDF/imagem 
 internação por baia, banho e tosa, pet shop com estoque transacional e cobrança total ou parcial
 (1–12x) via Pix BR Code, Stripe ou Mercado Pago — com recibo e backup de dados.
 
-![Landing da Zunna com foto real de atendimento veterinário e prova interativa do ciclo clínico](docs/assets/landing-1440.png)
+![Landing da Vunara com foto real de atendimento veterinário e prova interativa do ciclo clínico](docs/assets/landing-1440.png)
 ![Agenda por veterinário com foto do pet, alerta de alergias e vacinas vencendo](docs/assets/agenda-1440.png)
 ![Prontuário do pet com alergias, vacinas, evolução clínica e receita imprimível](docs/assets/prontuario-1440.png)
 ![Pet shop com foto de produto, controle de estoque e venda no balcão](docs/assets/petshop-1440.png)
@@ -20,7 +20,7 @@ English: [README.md](README.md) · Español: [README.es.md](README.es.md)
   imprimível, fatura ligada e retorno opcional.
 - **Prontuário, vacinas e exames**: cadastrar e editar tutores e pets com foto validada por magic
   bytes; alergias visíveis na agenda, no drawer e na receita; vacinas disparam lembretes diários
-  por e-mail (`zunna:vaccine-reminders` às 08h); exames aceitam PDF ou imagem por MIME real.
+  por e-mail (`vunara:vaccine-reminders` às 08h); exames aceitam PDF ou imagem por MIME real.
 - **Internação e banho e tosa**: trava de baia ocupada até a alta; agenda dedicada de estética.
 - **Pet shop e cobrança**: cadastrar e editar produtos com foto e estoque; venda baixa estoque em
   transação e abre fatura; cobrança total ou parcial (1–12x) via Pix BR Code, Stripe ou Mercado

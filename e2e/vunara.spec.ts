@@ -46,8 +46,8 @@ test('demo: agenda por veterinario, sidebar colapsavel, drawer prontuario, pet s
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
 
   await page.goto('/login');
-  await page.getByLabel('E-mail').fill('demo@zunna.test');
-  await page.getByLabel('Senha').fill('demo-zunna-2026');
+  await page.getByLabel('E-mail').fill('demo@vunara.test');
+  await page.getByLabel('Senha').fill('demo-vunara-2026');
   await page.getByRole('button', { name: 'Entrar' }).click();
 
   await expect(page.getByRole('heading', { name: 'Agenda' })).toBeVisible();
@@ -198,8 +198,8 @@ test('mobile 390: landing e app sem overflow horizontal e menu Mais funcional', 
   expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)).toBe(false);
 
   await page.goto('/login');
-  await page.getByLabel('E-mail').fill('demo@zunna.test');
-  await page.getByLabel('Senha').fill('demo-zunna-2026');
+  await page.getByLabel('E-mail').fill('demo@vunara.test');
+  await page.getByLabel('Senha').fill('demo-vunara-2026');
   await page.getByRole('button', { name: 'Entrar' }).click();
   await expect(page.getByRole('heading', { name: 'Agenda' })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)).toBe(false);

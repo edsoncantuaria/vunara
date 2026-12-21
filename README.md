@@ -1,4 +1,4 @@
-# Zunna
+# Vunara
 
 Veterinary clinic and pet shop management on one clinical workbench: per-veterinarian schedule with
 conflict lock, pet parent and pet records (photo, breed, weight, allergies), clinical notes with
@@ -7,7 +7,7 @@ type, kennel occupancy lock for hospitalized pets, bath & grooming, pet shop POS
 stock deduction, and full or partial billing (1–12 installments) via Pix BR Code, Stripe or Mercado
 Pago — with printable receipts and JSON/CSV data export.
 
-![Zunna editorial landing with real veterinary consultation photo and interactive clinical cycle](docs/assets/landing-1440.png)
+![Vunara editorial landing with real veterinary consultation photo and interactive clinical cycle](docs/assets/landing-1440.png)
 ![Per-veterinarian daily schedule with pet photos, allergy alerts and vaccines due](docs/assets/agenda-1440.png)
 ![Pet medical record with allergies, vaccines, clinical notes and printable prescription](docs/assets/prontuario-1440.png)
 ![Pet shop catalog with product photos, stock control and point of sale](docs/assets/petshop-1440.png)
@@ -21,7 +21,7 @@ Português: [README.pt-BR.md](README.pt-BR.md) · Español: [README.es.md](READM
   issuing a printable prescription, opening a linked invoice and scheduling a follow-up return.
 - **Medical records, vaccines & exams**: create and edit pet parents and pets with magic-byte
   validated photos; allergies stay visible across schedule, drawer and prescription; vaccines queue
-  daily email reminders (`zunna:vaccine-reminders` at 08:00); exams accept PDF/image by real MIME.
+  daily email reminders (`vunara:vaccine-reminders` at 08:00); exams accept PDF/image by real MIME.
 - **Hospitalization & grooming**: kennel lock blocks double occupancy until discharge; dedicated
   bath & grooming schedule.
 - **Pet shop & billing**: create/edit products with photo and stock; counter sales decrement stock
@@ -87,7 +87,7 @@ idempotent by provider reference).
 
 ## Ecosystem
 
-Zunna works standalone and connects cleanly when needed: Pix billing reconciliation with **Iltro**,
+Vunara works standalone and connects cleanly when needed: Pix billing reconciliation with **Iltro**,
 pet-parent lead tracking with **Ostiva**, WhatsApp reminder flows via **Nuncia** / **Dofri**, and
 unified management view in **Gralo**.
 

@@ -6,8 +6,8 @@ services:
       DB_CONNECTION: sqlite
       QUEUE_CONNECTION: database
     volumes:
-      - zunna-data:/app/database
-      - zunna-storage:/app/storage
+      - vunara-data:/app/database
+      - vunara-storage:/app/storage
   queue:
     build: .
     command: php artisan queue:work --tries=3
@@ -15,16 +15,16 @@ services:
       DB_CONNECTION: sqlite
       QUEUE_CONNECTION: database
     volumes:
-      - zunna-data:/app/database
-      - zunna-storage:/app/storage
+      - vunara-data:/app/database
+      - vunara-storage:/app/storage
   scheduler:
     build: .
     command: php artisan schedule:work
     environment:
       DB_CONNECTION: sqlite
     volumes:
-      - zunna-data:/app/database
-      - zunna-storage:/app/storage
+      - vunara-data:/app/database
+      - vunara-storage:/app/storage
 volumes:
-  zunna-data:
-  zunna-storage:
+  vunara-data:
+  vunara-storage:

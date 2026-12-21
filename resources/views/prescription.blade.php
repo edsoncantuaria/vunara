@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="utf-8"><title>Receita — {{ $record->pet->name }} — Zunna</title>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Receita — {{ $record->pet->name }} — Vunara</title>
 <style>
   body{font-family:system-ui,-apple-system,sans-serif;color:#1E1C2E;background:#FAFAFC;margin:40px auto;max-width:720px;padding:0 20px;line-height:1.55}
   h1{color:#1E1C2E;font-size:20px;font-weight:600;border-bottom:2px solid #2E2A5A;padding-bottom:10px;margin:0 0 10px}

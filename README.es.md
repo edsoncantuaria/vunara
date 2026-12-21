@@ -1,4 +1,4 @@
-# Zunna
+# Vunara
 
 Gestión de clínica veterinaria y tienda de mascotas en el mismo escritorio: agenda por veterinario
 con bloqueo de solapamiento, tutores y mascotas con foto, raza, peso y alergias visibles, historia
@@ -7,7 +7,7 @@ PDF/imagen por MIME real, internación por jaula, baño y peluquería, tienda co
 y cobro total o parcial (1–12 cuotas) vía Pix BR Code, Stripe o Mercado Pago — con recibo y
 respaldo de datos.
 
-![Landing de Zunna con foto real de consulta veterinaria y prueba interactiva del ciclo clínico](docs/assets/landing-1440.png)
+![Landing de Vunara con foto real de consulta veterinaria y prueba interactiva del ciclo clínico](docs/assets/landing-1440.png)
 ![Agenda por veterinario con foto de mascota, alerta de alergias y vacunas por vencer](docs/assets/agenda-1440.png)
 ![Historia clínica con alergias, vacunas, evolución clínica y receta imprimible](docs/assets/prontuario-1440.png)
 ![Tienda con foto de producto, control de stock y venta en mostrador](docs/assets/petshop-1440.png)
@@ -21,7 +21,7 @@ English: [README.md](README.md) · Português: [README.pt-BR.md](README.pt-BR.md
   evolución, receta imprimible, factura vinculada y control opcional.
 - **Historia clínica, vacunas y exámenes**: alta y edición de tutores y mascotas con fotos
   validadas por magic bytes; alergias visibles en agenda, panel lateral y receta; recordatorios
-  diarios de vacunas por correo (`zunna:vaccine-reminders` a las 08:00); exámenes PDF o imagen por
+  diarios de vacunas por correo (`vunara:vaccine-reminders` a las 08:00); exámenes PDF o imagen por
   MIME real.
 - **Internación y estética**: bloqueo de jaula ocupada hasta el alta; agenda de baño y peluquería.
 - **Tienda y cobros**: alta y edición de productos con foto y stock; venta con descuento atómico de

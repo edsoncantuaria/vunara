@@ -17,15 +17,15 @@ class Payments
 {
     public static function provider(): string
     {
-        return config('zunna.payment_provider', 'pix');
+        return config('vunara.payment_provider', 'pix');
     }
 
     public static function isConfigured(): bool
     {
         return match (self::provider()) {
-            'pix' => (bool) config('zunna.pix.key'),
-            'stripe' => (bool) config('zunna.stripe.secret_key'),
-            'mercadopago' => (bool) config('zunna.mercadopago.access_token'),
+            'pix' => (bool) config('vunara.pix.key'),
+            'stripe' => (bool) config('vunara.stripe.secret_key'),
+            'mercadopago' => (bool) config('vunara.mercadopago.access_token'),
             default => false,
         };
     }
@@ -39,17 +39,17 @@ class Payments
         $invoice->provider = $provider;
 
         if ($provider === 'pix') {
-            if (! config('zunna.pix.key')) {
+            if (! config('vunara.pix.key')) {
                 throw new RuntimeException('PIX_KEY não configurada no servidor.');
             }
-            $invoice->pix_payload = self::pixPayload($amountCents, 'ZUNNA'.$invoice->id);
-            $invoice->provider_ref = 'ZUNNA'.$invoice->id;
+            $invoice->pix_payload = self::pixPayload($amountCents, 'VUNARA'.$invoice->id);
+            $invoice->provider_ref = 'VUNARA'.$invoice->id;
             $invoice->save();
 
             return ['provider' => 'pix', 'pix_payload' => $invoice->pix_payload];
         }
         if ($provider === 'stripe') {
-            $key = config('zunna.stripe.secret_key');
+            $key = config('vunara.stripe.secret_key');
             if (! $key) {
                 throw new RuntimeException('STRIPE_SECRET_KEY não configurada no servidor.');
             }
@@ -73,7 +73,7 @@ class Payments
             return ['provider' => 'stripe', 'checkout_url' => $res->json('url')];
         }
         if ($provider === 'mercadopago') {
-            $token = config('zunna.mercadopago.access_token');
+            $token = config('vunara.mercadopago.access_token');
             if (! $token) {
                 throw new RuntimeException('MERCADOPAGO_ACCESS_TOKEN não configurado no servidor.');
             }
@@ -125,13 +125,13 @@ class Payments
     public static function pixPayload(int $amountCents, string $txid): string
     {
         $field = fn (string $id, string $value) => $id.str_pad((string) strlen($value), 2, '0', STR_PAD_LEFT).$value;
-        $merchant = $field('00', 'br.gov.bcb.pix').$field('01', (string) config('zunna.pix.key'));
+        $merchant = $field('00', 'br.gov.bcb.pix').$field('01', (string) config('vunara.pix.key'));
         $payload = $field('00', '01').$field('26', $merchant)
             .$field('52', '0000').$field('53', '986')
             .$field('54', number_format($amountCents / 100, 2, '.', ''))
             .$field('58', 'BR')
-            .$field('59', substr((string) config('zunna.pix.receiver_name', 'ZUNNA'), 0, 25))
-            .$field('60', substr((string) config('zunna.pix.receiver_city', 'SAO PAULO'), 0, 15))
+            .$field('59', substr((string) config('vunara.pix.receiver_name', 'VUNARA'), 0, 25))
+            .$field('60', substr((string) config('vunara.pix.receiver_city', 'SAO PAULO'), 0, 15))
             .$field('62', $field('05', substr($txid, 0, 25)))
             .'6304';
         $crc = 0xFFFF;

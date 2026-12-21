@@ -231,9 +231,9 @@ const dict = {
   landLimitsTitle: ['Limites honestos e provedores reais', 'Honest limits and real providers', 'Límites claros y proveedores reales'],
   landFaqTitle: ['Perguntas frequentes', 'Frequently asked questions', 'Preguntas frecuentes'],
   landFooter: [
-    'Zunna — gestão de clínica veterinária e pet shop. Interface completa em português, inglês e espanhol.',
-    'Zunna — veterinary clinic and pet shop management. Full interface in Portuguese, English and Spanish.',
-    'Zunna — gestión de clínica veterinaria y tienda de mascotas. Interfaz completa en portugués, inglés y español.',
+    'Vunara — gestão de clínica veterinária e pet shop. Interface completa em português, inglês e espanhol.',
+    'Vunara — veterinary clinic and pet shop management. Full interface in Portuguese, English and Spanish.',
+    'Vunara — gestión de clínica veterinaria y tienda de mascotas. Interfaz completa en portugués, inglés y español.',
   ],
 } as const;
 

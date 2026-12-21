@@ -24,9 +24,9 @@ class DatabaseSeeder extends Seeder
             return;
         }
         $clinic = Clinic::create(['name' => 'Clínica Horizonte Vet', 'photo' => 'demo/clinica.jpg', 'phone' => '(21) 4002-8922', 'address' => 'Rua das Palmeiras, 120 — Botafogo']);
-        $owner = User::create(['name' => 'Marina Duarte', 'email' => 'demo@zunna.test', 'password' => Hash::make('demo-zunna-2026'), 'clinic_id' => $clinic->id, 'role' => 'owner']);
-        $vet = User::create(['name' => 'Rafael Pires', 'email' => 'vet@zunna.test', 'password' => Hash::make('demo-zunna-2026'), 'clinic_id' => $clinic->id, 'role' => 'vet']);
-        User::create(['name' => 'Lúcia Mendes', 'email' => 'recepcao@zunna.test', 'password' => Hash::make('demo-zunna-2026'), 'clinic_id' => $clinic->id, 'role' => 'reception']);
+        $owner = User::create(['name' => 'Marina Duarte', 'email' => 'demo@vunara.test', 'password' => Hash::make('demo-vunara-2026'), 'clinic_id' => $clinic->id, 'role' => 'owner']);
+        $vet = User::create(['name' => 'Rafael Pires', 'email' => 'vet@vunara.test', 'password' => Hash::make('demo-vunara-2026'), 'clinic_id' => $clinic->id, 'role' => 'vet']);
+        User::create(['name' => 'Lúcia Mendes', 'email' => 'recepcao@vunara.test', 'password' => Hash::make('demo-vunara-2026'), 'clinic_id' => $clinic->id, 'role' => 'reception']);
 
         $tutors = collect([
             ['Ana Beatriz Souza', 'ana@exemplo.com', '(21) 99812-4430'],

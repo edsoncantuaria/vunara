@@ -25,15 +25,15 @@ try {
   // OG 1200x630
   await desktop.setViewportSize({ width: 1200, height: 630 });
   await desktop.waitForTimeout(250);
-  await desktop.screenshot({ path: 'public/og-zunna.png' });
+  await desktop.screenshot({ path: 'public/og-vunara.png' });
   await desktop.setViewportSize({ width: 1440, height: 900 });
 
   await desktop.goto(`${base}/login`);
   await desktop.waitForTimeout(400);
   await desktop.screenshot({ path: 'capturas-depois/login-1440.png' });
 
-  await desktop.getByLabel('E-mail').fill('demo@zunna.test');
-  await desktop.getByLabel('Senha').fill('demo-zunna-2026');
+  await desktop.getByLabel('E-mail').fill('demo@vunara.test');
+  await desktop.getByLabel('Senha').fill('demo-vunara-2026');
   await desktop.getByRole('button', { name: 'Entrar' }).click();
   await desktop.getByRole('heading', { name: 'Agenda' }).waitFor();
   await desktop.waitForTimeout(500);
@@ -62,8 +62,8 @@ try {
   await mobile.screenshot({ path: 'capturas-depois/landing-390.png' });
 
   await mobile.goto(`${base}/login`);
-  await mobile.getByLabel('E-mail').fill('demo@zunna.test');
-  await mobile.getByLabel('Senha').fill('demo-zunna-2026');
+  await mobile.getByLabel('E-mail').fill('demo@vunara.test');
+  await mobile.getByLabel('Senha').fill('demo-vunara-2026');
   await mobile.getByRole('button', { name: 'Entrar' }).click();
   await mobile.getByRole('heading', { name: 'Agenda' }).waitFor();
   await mobile.waitForTimeout(500);
