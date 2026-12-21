@@ -1,26 +1,47 @@
 # Zunna
 
-Gestión de clínica veterinaria y tienda de mascotas en una sola historia clínica: agenda de la
-semana, historia de cada mascota con foto, raza, peso y alergias, evolución registrada, receta
-imprimible, exámenes adjuntos, recordatorio de vacuna al tutor por correo, jaulas de internación
-controladas, baño y peluquería agendados, tienda con control de stock y factura entera o parcial
-(1–12 cuotas) vía Pix, Stripe o Mercado Pago, con recibo para el tutor.
+Gestión de clínica veterinaria y tienda de mascotas en el mismo escritorio: agenda por veterinario
+con bloqueo de solapamiento, tutores y mascotas con foto, raza, peso y alergias visibles, historia
+clínica con evolución y receta imprimible, vacunas con recordatorio por correo en cola, exámenes
+PDF/imagen por MIME real, internación por jaula, baño y peluquería, tienda con stock transaccional
+y cobro total o parcial (1–12 cuotas) vía Pix BR Code, Stripe o Mercado Pago — con recibo y
+respaldo de datos.
 
-![Landing de Zunna como historia clínica abierta sobre campo ladrillo profundo con pestañas laterales verticales, agenda de hoy y sello de vacuna](docs/assets/landing-1440.png)
-![Agenda del día con foto de la mascota en las citas y vacunas por vencer](docs/assets/agenda-1440.png)
-![Historia clínica con alergias, vacunas, evoluciones y receta](docs/assets/prontuario-1440.png)
-![Tienda con fotos de producto, stock y punto de venta](docs/assets/petshop-1440.png)
+![Landing de Zunna con foto real de consulta veterinaria y prueba interactiva del ciclo clínico](docs/assets/landing-1440.png)
+![Agenda por veterinario con foto de mascota, alerta de alergias y vacunas por vencer](docs/assets/agenda-1440.png)
+![Historia clínica con alergias, vacunas, evolución clínica y receta imprimible](docs/assets/prontuario-1440.png)
+![Tienda con foto de producto, control de stock y venta en mostrador](docs/assets/petshop-1440.png)
 
 English: [README.md](README.md) · Português: [README.pt-BR.md](README.pt-BR.md)
 
-## Stack
+## Qué incluye
 
-- **Laravel 12 + PHP 8.4+**: Eloquent, policies (dueño / veterinario / recepción), cola en base de
-  datos para el recordatorio de vacunas, scheduler diario, Pint y PHPUnit con SQLite en memoria
-- **Inertia + React + TypeScript**, componentes propios (modal, aviso, selector, calendario y foto)
-- **SQLite** en desarrollo y pruebas; Nunito Sans; interfaz en pt-BR, inglés y español
+- **Agenda por veterinario**: agendar, confirmar, reprogramar (revalidando choques del
+  veterinario), marcar ausencia, cancelar conservando historial o concluir la cita registrando
+  evolución, receta imprimible, factura vinculada y control opcional.
+- **Historia clínica, vacunas y exámenes**: alta y edición de tutores y mascotas con fotos
+  validadas por magic bytes; alergias visibles en agenda, panel lateral y receta; recordatorios
+  diarios de vacunas por correo (`zunna:vaccine-reminders` a las 08:00); exámenes PDF o imagen por
+  MIME real.
+- **Internación y estética**: bloqueo de jaula ocupada hasta el alta; agenda de baño y peluquería.
+- **Tienda y cobros**: alta y edición de productos con foto y stock; venta con descuento atómico de
+  stock y factura automática; cobro total o parcial (1–12 cuotas) por Pix BR Code, Stripe o Mercado
+  Pago con webhook firmado e idempotente, confirmación manual, cancelación de factura preservando
+  pagos realizados y recibo imprimible.
+- **Roles y exportación**: políticas para dueño(a), veterinario(a) y recepción con aislamiento entre
+  clínicas; reportes CSV y respaldo completo en JSON.
 
-## Ejecutar
+## Límites claros
+
+- Los proveedores de pago (`pix`, `stripe`, `mercadopago`) requieren credenciales reales por
+  variables de entorno. Sin clave configurada, el cobro en línea falla de forma visible y la
+  confirmación manual sigue disponible.
+- Recordatorios de vacunas y recuperación de contraseña requieren SMTP real (`MAIL_*`); sin SMTP,
+  el envío falla de forma visible sin simular éxito.
+- Los datos ficticios (`Clínica Horizonte Vet`) solo se cargan con `SEED_DEMO=1`, nunca por defecto
+  en producción.
+
+## Ejecutar localmente
 
 ```bash
 composer install
@@ -35,5 +56,13 @@ php artisan queue:work
 php artisan schedule:work
 ```
 
-Docker: `docker compose up --build`. Configuración por variables de entorno: ver la tabla en el
-[README en inglés](README.md). Decisiones: [docs/decisions.md](docs/decisions.md). Licencia: MIT.
+Docker: `docker compose up --build`. Configuración de variables y validación en el
+[README en inglés](README.md).
+
+## Crédito de imagen
+
+- Foto clínica de la landing: *Close-up of a veterinarian examining a maltese dog with a
+  stethoscope*, por **Nenad Stojkovic**, licencia **CC BY 2.0**, vía Wikimedia Commons.
+- Banderas del selector de idioma: `flag-icons` (MIT, embebidas localmente).
+
+Decisiones: [docs/decisions.md](docs/decisions.md). Licencia: MIT.
