@@ -43,6 +43,17 @@ button { font: inherit; cursor: pointer; }
 h1, h2, h3, h4, strong, th { font-weight: 600; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .num { font-variant-numeric: tabular-nums; }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
 
 /* Brand seal */
 .logo {
@@ -1265,6 +1276,7 @@ table.grid tr:last-child td { border-bottom: 0; }
   table.grid th:nth-child(3), table.grid td:nth-child(3) { display: none; }
   .land-top { padding: 12px 14px; }
   .land-nav > a:not(.btn):not(.land-nav-signin) { display: none; }
+  .land-nav > a.btn { display: none; }
   .proof-slot { grid-template-columns: 48px 1fr; }
   .proof-slot .chip { grid-column: 2; justify-self: start; }
 }

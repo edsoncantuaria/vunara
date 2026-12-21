@@ -40,10 +40,10 @@ export function LanguagePicker({ value, onChange, align = 'end' }: {
         className="lang-btn"
         aria-haspopup="listbox"
         aria-expanded={open}
-        aria-label={`${label}: ${current.name}`}
         onClick={() => setOpen((v) => !v)}
       >
         <img className="lang-flag" src={current.flag} alt="" width={20} height={15} />
+        <span className="sr-only">{label}: {current.name} </span>
         <span className="lang-code">{current.code}</span>
         <ChevronDown size={14} aria-hidden="true" />
       </button>
@@ -55,11 +55,11 @@ export function LanguagePicker({ value, onChange, align = 'end' }: {
                 type="button"
                 role="option"
                 aria-selected={option.value === value}
-                aria-label={option.name}
                 className={option.value === value ? 'lang-option is-active' : 'lang-option'}
                 onClick={() => { onChange(option.value); setOpen(false); }}
               >
                 <img className="lang-flag" src={option.flag} alt="" width={20} height={15} />
+                <span className="sr-only">{option.name} </span>
                 <span className="lang-code">{option.code}</span>
                 {option.value === value && <Check size={14} className="lang-check" aria-hidden="true" />}
               </button>
